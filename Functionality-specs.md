@@ -10,7 +10,8 @@ The application data is stored in a Directus database with a single collection c
 - When displaying a dataset in the frontend, the appropriate Directus preset will be used to query only the relevant data from the "People" collection.
 - The frontend data queries and display components will be implemented in Next.js and leverage the Directus SDK.
 - Appropriate frontend navigation and filtering should be implemented for each dataset.
-- Access controls and permissions configured in Directus should be respected in the frontend. **_It can be done only regarding presets. The  data itself is retrieved on client side and has to be public._**
+- Access controls and permissions configured in Directus should be respected in the frontend.
+   - All Public datasets will be made publib via Directus preset filter _status=publised_
 - Presets will be created in Directus for each dataset displayed in the frontend. As an example:
 
 **A preset called "list:traders" will be configured as follows:**
