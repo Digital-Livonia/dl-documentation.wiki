@@ -1,6 +1,10 @@
 Kuupäevade sisestamisel kasutame [EDTF formaati](https://www.loc.gov/standards/datetime/).
 
-## Näited
+## Formaat ja näited
+
+Kuupäeva eraldaja on sidekriips.
+
+Näide: **29. mai 1383** esitatakse kujul **1383-05-29**
 
 Märk | Kirjeldus | Näide
 -- | -- | --
