@@ -1,4 +1,4 @@
-# Displaying Directus Collection Data in Multiple Datasets in Frontend #
+# Displaying Directus collection data as separate datasets/views in frontend #
 
 ## Overview ##
 The application data is stored in a Directus database with a single collection called "People" that contains all information about people. In the frontend implemented with Next.js, this data needs to be displayed in multiple datasets based on person types, such as "Tallinn Traders" and "Members of Order".
