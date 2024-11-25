@@ -36,7 +36,7 @@
 
 Kui täidad uue kihi lisamise ankeeti, pead täitma järgmised väljad:
 
-
+- **Staatus: vali `Avalik` kui oled valmis kihi avalustama
 - **Grupp**: vali _infolayer_
 - **Tüüp**: _geojson_ jaoks vali `Features`, _topojson_ jaoks `FeaturesVT`
 - **Silt**: Kihi nimi, mis kuvatakse kaardil.
@@ -45,6 +45,11 @@ Kui täidad uue kihi lisamise ankeeti, pead täitma järgmised väljad:
 - **Projektsioon**: Tavaliselt EPSG:4326.
 - **Läbipaistvus**: Kihi läbipaistvuse tase, väärtus vahemikus 0 kuni 1.
 - **Stiil**: Kihi stiili määratlused (näiteks värv, joone paksus jne). [Stiili formaat](https://openlayers.org/en/latest/apidoc/module-ol_style_flat.html) on kirjeldatud Openlayers'i poolt
+
+
+![Screenshot 2024-11-25 at 12 22 50](https://github.com/user-attachments/assets/11adf2d2-ef08-49cc-8881-00d12c0c9e0c)
+
+
 
 ## Standardid jm juhendid
 - [OpenLayers'i stiil](https://openlayers.org/en/latest/apidoc/module-ol_style_flat.html)
