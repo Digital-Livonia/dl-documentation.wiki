@@ -38,7 +38,7 @@ Kui täidad uue kihi lisamise ankeeti, pead täitma järgmised väljad:
 
 - **Staatus: vali `Avalik` kui oled valmis kihi avalustama
 - **Grupp**: vali _infolayer_
-- **Tüüp**: _geojson_ jaoks vali `Features`, _topojson_ jaoks `FeaturesVT`
+- **Tüüp**: _geojson_ jaoks vali `Features`, _topojson_ jaoks `FeaturesVT`. FeaturesVT on kiht, mis teeb brauseris kaardiobjektidest vector-tile kihi. Ehk kui andmeid on palju, siis võiks seda kihti kasutada. Ka punktide puhul. Näiteks kui on vaja renderdada üle paari tuhande punkti.
 - **Silt**: Kihi nimi, mis kuvatakse kaardil.
 - **Tõlked (Silt)**: Kihi nime tõlked teistes keeltes, kui see on vajalik.
 - **URL**: GeoJSON või TopoJSON faili URL.
