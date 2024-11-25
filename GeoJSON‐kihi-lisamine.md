@@ -1,0 +1,47 @@
+1. **Loo ruumiandmed GIS-tarkvaras**  
+   Kasuta mõnda GIS-i tarkvara, näiteks QGIS, et luua vajalikud ruumiandmeid.  
+
+2. **Polügonkihi puhul jälgi topoloogilisi reegleid**  
+   Kui lood polügone, jälgi, et kõik topoloogilised reeglid oleksid täidetud. See tähendab, et polügonid ei tohi kattuda ja nende piirid peaksid olema korrektselt seotud.
+
+3. **Ekspordi andmed GeoJSON formaadis**  
+   Salvesta loodud andmed GeoJSON formaadis. Veendu, et:
+
+   - Kodeering on **UTF-8**.
+   - Projektsioon on **EPSG:4326**.
+   - Koordinaatide täpsus on **5** kohta pärast koma.
+
+4. **Kui on tegu polügonkihiga, millel on ühised piirid**, võib olla otstarbekas teisendada GeoJSON andmed TopoJSON-iks. TopoJSON aitab vähendada failisuurust ja säilitab ühised piirid täpsemalt. Selleks:
+
+   1. **Aseta GeoJSON fail(id) vastavasse andmete kausta**  
+      Lisa loodud GeoJSON-fail(id) käesoleva projekti andmekausta, et need oleksid kättesaadavad.
+   2. **Käivita järgmine käsk**:
+      ```
+      npm run geo2topo -- --in=<sisend_fail(id)> --out=<väljund_fail>
+      ```
+      Näiteks 1558 poliitilise kihi loomiseks kasuta käsku:
+      ```
+      npm run geo2topo -- --in=data/basemap.geojson,data/basemap-borders.geojson --out=data/basemap.topojson
+      ```
+
+5. **Lae loodud GeoJSON või TopoJSON fail Directus keskkonda**  
+   Lae loodud fail üles kas uue failina või olemasoleva faili uuena versioonina Directus keskkonda.
+
+
+6. **Kui lisad uue kihi, loo uus kirje "Kihid" tabelis**  
+   Uue kihi lisamisel loo uus rida kihtide tabelisse ja osuta selles vastava faili avalikule URL-ile.
+   <img width="1180" alt="Screenshot 2024-11-25 at 10 19 52" src="https://github.com/user-attachments/assets/7e99dc18-5fa4-4cfd-8f6e-62cc345d63df">
+
+### Kihi lisamise ankeedi väljad
+
+Kui täidad uue kihi lisamise ankeeti, pead täitma järgmised väljad:
+
+
+- **Grupp**: vali _infolayer_
+- **Tüüp**: _geojson_ jaoks vali `Features`, _topojson_ jaoks `FeaturesVT`
+- **Silt**: Kihi nimi, mis kuvatakse kaardil.
+- **Tõlked (Silt)**: Kihi nime tõlked teistes keeltes, kui see on vajalik.
+- **URL**: GeoJSON või TopoJSON faili URL.
+- **Projektsioon**: Tavaliselt EPSG:4326.
+- **Läbipaistvus**: Kihi läbipaistvuse tase, väärtus vahemikus 0 kuni 1.
+- **Stiil**: Kihi stiili määratlused (näiteks värv, joone paksus jne).
