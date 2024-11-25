@@ -14,7 +14,7 @@
 4. **Kui on tegu polügonkihiga, millel on ühised piirid**, võib olla otstarbekas teisendada GeoJSON andmed TopoJSON-iks. TopoJSON aitab vähendada failisuurust ja säilitab ühised piirid täpsemalt. Selleks:
 
    1. **Aseta GeoJSON fail(id) vastavasse andmete kausta**  
-      Lisa loodud GeoJSON-fail(id) käesoleva projekti andmekausta, et need oleksid kättesaadavad.
+      Lisa loodud GeoJSON-fail(id) käesoleva projekti andmekausta.
    2. **Käivita järgmine käsk**:
       ```
       npm run geo2topo -- --in=<sisend_fail(id)> --out=<väljund_fail>
@@ -44,4 +44,8 @@ Kui täidad uue kihi lisamise ankeeti, pead täitma järgmised väljad:
 - **URL**: GeoJSON või TopoJSON faili URL.
 - **Projektsioon**: Tavaliselt EPSG:4326.
 - **Läbipaistvus**: Kihi läbipaistvuse tase, väärtus vahemikus 0 kuni 1.
-- **Stiil**: Kihi stiili määratlused (näiteks värv, joone paksus jne).
+- **Stiil**: Kihi stiili määratlused (näiteks värv, joone paksus jne). [Stiili formaat](https://openlayers.org/en/latest/apidoc/module-ol_style_flat.html) on kirjeldatud Openlayers'i poolt
+
+## Standardid jm juhendid
+- [OpenLayers'i stiil](https://openlayers.org/en/latest/apidoc/module-ol_style_flat.html)
+- [GeoJSON](https://datatracker.ietf.org/doc/html/rfc7946)
