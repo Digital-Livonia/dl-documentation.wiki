@@ -32,7 +32,7 @@
    Uue kihi lisamisel loo uus rida kihtide tabelisse ja osuta selles vastava faili avalikule URL-ile.
    <img width="1180" alt="Screenshot 2024-11-25 at 10 19 52" src="https://github.com/user-attachments/assets/7e99dc18-5fa4-4cfd-8f6e-62cc345d63df">
 
-### Kihi lisamise ankeedi väljad
+## _Kihi_ lisamise ankeedi väljad
 
 Kui täidad uue kihi lisamise ankeeti, pead täitma järgmised väljad:
 
