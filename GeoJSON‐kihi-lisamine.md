@@ -60,7 +60,7 @@ Kaardikihi sildile lisaks saab tõlkida ka silte geojsoni sees. Selleks peab GIS
       ],
 
 ```
-Väärtus "{locale}" asendatakse kihi loomisel kehtiva keele tunnusega ning sellest saab veerg, mida kasutatakse kaardile sildi renderdamiseks. Antud näites, kui kaardiobjektil puudub tõlkeväli, siis väärtus võetakse `label` nimelisest veerust.
+Väärtus `{locale}` asendatakse kihi loomisel kehtiva keele tunnusega ning sellest saab veerg, mida kasutatakse kaardile sildi renderdamiseks. Antud näites, kui kaardiobjektil puudub tõlkeväli, siis väärtus võetakse `label` nimelisest veerust.
 
 ## Standardid jm juhendid
 - [OpenLayers'i stiil](https://openlayers.org/en/latest/apidoc/module-ol_style_flat.html)
