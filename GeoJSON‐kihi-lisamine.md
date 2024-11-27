@@ -49,7 +49,7 @@ Kui täidad uue kihi lisamise ankeeti, pead täitma järgmised väljad:
 ![Screenshot 2024-11-25 at 12 22 50](https://github.com/user-attachments/assets/11adf2d2-ef08-49cc-8881-00d12c0c9e0c)
 
 ## Mitmekeelsus
-Kaardikihi sildile lisaks saab tõlkida ka silte geojsoni sees. Selleks peab GIS tablis olema vastavad väljad koos keelekoodiga. Näiteks `label_en` ja `label_et`. Stiilikirjelduses toimub siltide päring vastavalt keeleparameetrile:
+Kaardikihi sildile lisaks saab tõlkida ka silte geojsoni sees. Selleks peab GIS tablis olema vastavad väljad koos keelekoodiga. Näiteks `label_en` ja `label_et`. 
 ```
 "text-value": [
         "match",
@@ -60,6 +60,8 @@ Kaardikihi sildile lisaks saab tõlkida ka silte geojsoni sees. Selleks peab GIS
       ],
 
 ```
+Väärtus "{locale}" asendatakse kihi loomisel kehtiva keele tunnusega ning sellest saab veerg, mida kasutatakse kaardile sildi renderdamiseks. Antud näites, kui kaardiobjektil puudub tõlkeväli, siis väärtus võetakse `label` nimelisest veerust.
+
 ## Standardid jm juhendid
 - [OpenLayers'i stiil](https://openlayers.org/en/latest/apidoc/module-ol_style_flat.html)
 - [GeoJSON](https://datatracker.ietf.org/doc/html/rfc7946)
