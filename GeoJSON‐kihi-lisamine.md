@@ -8,7 +8,7 @@
    Salvesta loodud andmed GeoJSON formaadis. Veendu, et:
 
    - Kodeering on **UTF-8**.
-   - Projektsioon on **EPSG:4326**.
+   - Projektsioon on **EPSG:4326**. <- See oluline TopoJSONi puhul, muidu jäta Eesti süsteemi 
    - Koordinaatide täpsus on **5** kohta pärast koma.
 
 4. **Kui on tegu polügonkihiga, millel on ühised piirid**, võib olla otstarbekas teisendada GeoJSON andmed TopoJSON-iks. TopoJSON aitab vähendada failisuurust ja säilitab ühised piirid täpsemalt. Selleks:
@@ -44,8 +44,10 @@ Kui täidad uue kihi lisamise ankeeti, pead täitma järgmised väljad:
 - **URL**: GeoJSON või TopoJSON faili URL.
 - **Projektsioon**: Tavaliselt EPSG:4326.
 - **Läbipaistvus**: Kihi läbipaistvuse tase, väärtus vahemikus 0 kuni 1.
-- **Stiil**: Kihi stiili määratlused (näiteks värv, joone paksus jne). [Stiili formaat](https://openlayers.org/en/latest/apidoc/module-ol_style_flat.html) on kirjeldatud Openlayers'i poolt.
-
+- **Stiil**: Kihi stiili määratlused (näiteks värv, joone paksus jne). [Stiili formaat](https://openlayers.org/en/latest/apidoc/module-ol_style_flat.html) on kirjeldatud Openlayers'i poolt. Siin näide:
+  ```
+  {"fill-color":"#000000","stroke-color":"#000000","stroke-width":3}
+  ```
 ![Screenshot 2024-11-25 at 12 22 50](https://github.com/user-attachments/assets/11adf2d2-ef08-49cc-8881-00d12c0c9e0c)
 
 ## Mitmekeelsus
