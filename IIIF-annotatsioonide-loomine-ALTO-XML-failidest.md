@@ -33,6 +33,11 @@ Kui sul on rohkem kui üks fail:
 ### 4.1 Failide üleslaadimine
 - Annotatsioone ei saa lisada kõikidele kirjetele. Veendu, et antud kirje tüüb toetab annotasioone.
 - Kui sul on rohkem kui 50 faili, tuleb need jagada mitmeks üleslaadimisprotsessiks.
+  > Loodetavasti see ajutine nähtus
+
+Failide järjekord Directuses pole oluline. Kuvmiseks ja annotatsioonide loomisel sorteeritakse failid alfabeetiliselt. 
+> **Pane tähele:** Algsete pildifailide nimetamisel on oluline arvestada sellega, et alfabeetilisel järjestamisel oleks failide järjekord (leheküljelisus) õige.
+
 ![Screenshot 2025-01-28 at 14 09 27](https://github.com/user-attachments/assets/56089ba4-d789-4b0a-96cd-729bcc666860)
 
 
