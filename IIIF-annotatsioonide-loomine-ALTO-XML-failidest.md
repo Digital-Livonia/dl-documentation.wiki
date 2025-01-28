@@ -21,7 +21,7 @@ Alustame ALTO XML failide töötlemisest IIIF annotatsioonide loomiseks.
 - Kasuta [lehel](https://glenrobson.github.io/iiif_stuff/alto2annotations/) olevat juhist faili protsessimisks
 
 Kui sul on rohkem kui üks fail:
-- Laadi lae alla Pythoni skript mis võimaldab teisendada terve kausta sisu
+- [Laadi alla Pythoni skript](https://github.com/Digital-Livonia/python-scripts/blob/main/alto2anno.py) mis võimaldab teisendada terve kausta sisu
 - Muuda skriptis muutujaid vastavalt vajadusele
 
 ### 3.3 IIIF annotatsioonide ja kujutiste ühendamine
