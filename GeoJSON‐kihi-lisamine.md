@@ -36,7 +36,7 @@
 
 Kui täidad uue kihi lisamise ankeeti, pead täitma järgmised väljad:
 
-- **Staatus: vali `Avalik` kui oled valmis kihi avalustama
+- **Staatus**: vali `Avalik` kui oled valmis kihi avalustama
 - **Grupp**: vali _infolayer_
 - **Tüüp**: _geojson_ jaoks vali `Features`, _topojson_ jaoks `FeaturesVT`. FeaturesVT on kiht, mis teeb brauseris kaardiobjektidest vector-tile kihi. Ehk kui andmeid on palju, siis võiks seda kihti kasutada. Ka punktide puhul. Näiteks kui on vaja renderdada üle paari tuhande punkti.
 - **Silt**: Kihi nimi, mis kuvatakse kaardil.
@@ -49,6 +49,10 @@ Kui täidad uue kihi lisamise ankeeti, pead täitma järgmised väljad:
   {"fill-color":"#000000","stroke-color":"#000000","stroke-width":3}
   ```
 ![Screenshot 2024-11-25 at 12 22 50](https://github.com/user-attachments/assets/11adf2d2-ef08-49cc-8881-00d12c0c9e0c)
+
+Lisaks saab määrata:
+- **Maksmaalne suumi aste** - väärtus vahemikus 0(kogu maailm)-20 (maksimaalne suurendus)
+- **Minimaalne suumi aste** - väärtus vahemikus 0(kogu maailm)-20 (maksimaalne suurendus)
 
 ## Mitmekeelsus
 Kaardikihi sildile lisaks saab tõlkida ka silte geojsoni sees. Selleks peab GIS tablis olema vastavad väljad koos keelekoodiga. Näiteks `label_en` ja `label_et`. 
