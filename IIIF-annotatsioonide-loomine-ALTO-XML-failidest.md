@@ -20,6 +20,13 @@ Alustame ALTO XML failide töötlemisest IIIF annotatsioonide loomiseks.
 - Lae alla [ALTO2IIIF annotations stiil](https://glenrobson.github.io/iiif_stuff/alto2annotations/annotationListNoArt.xsl).
 - Kasuta [lehel](https://glenrobson.github.io/iiif_stuff/alto2annotations/) olevat juhist faili protsessimisks
 
+Kui kasutad versioon 3 annotatsioonie, siis:
+- Lae alla [alto2annosv3 stiil](https://glenrobson.github.io/iiif_stuff/alto2annotations/alto2annosv3.xsl).
+- Kasuta [lehel](https://glenrobson.github.io/iiif_stuff/alto2annotations/) olevat juhist faili protsessimisks
+- Ja väike kommentaar Glenilt:
+  _For the alto2annosv3.xsl I would check this line: https://github.com/glenrobson/iiif_stuff/blob/ce335833444de9866cf9a7f17b1292c02bf1dac6/alto2annotations/alto2annosv3.xsl#L3 which specifies which version of alto you are using. If you are getting no results its likely you are using 4 rather than 3. Note your manifest is version 2 so I would stick with the annotationListNoArt.xsl as that generates version 2 annotations.
+Regarding the different image sizes that is a common issue. For the noArt xslt you can pass in xRatio and yRatio to convert the alto coordinates to the image coordinates._
+
 Kui sul on rohkem kui üks fail:
 - [Laadi alla Pythoni skript](https://github.com/Digital-Livonia/python-scripts/blob/main/alto2anno.py) mis võimaldab teisendada terve kausta sisu
 - Muuda skriptis muutujaid vastavalt vajadusele
