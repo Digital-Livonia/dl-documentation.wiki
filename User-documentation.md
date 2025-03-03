@@ -16,9 +16,4 @@ Märk | Kirjeldus | Näide
 ? | ebakindel (uncertain) | 1234?
 ~ | umbes (approximate) | 1234~
 % | ebakindel ja umbes | 1234%
-
-### Veel teostamata
-
-Märk | Kirjeldus | Näide
--- | -- | --
 [ ] | mitu kuupäeva | [1234,1334] - 1234 või 1334
