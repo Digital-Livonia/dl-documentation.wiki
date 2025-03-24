@@ -1,0 +1,81 @@
+## 🖼️ Overview
+
+This project delivers a **self-contained Docker-based image processing and serving stack**, designed to be CMS-agnostic and deployable in Kubernetes environments. It handles:
+
+- Image **conversion** to Pyramid TIFF format
+- **Caching** for performance
+- **Image serving** via IIPImage
+- Flexible storage configuration for **S3 or local volumes**
+
+---
+
+## 🚀 Features
+
+- 📦 **Single Docker Image** or Compose-based setup
+- 🛠️ **Image conversion** (e.g., JPEG/WebP/TIFF ➝ Pyramid TIFF)
+- ⚡ **IIPImage server** for IIIF-compatible delivery
+- 🔁 **Cache layer** for local storage performance boost
+- ☁️ Supports both **S3** and **local Docker volumes**
+- 🧩 **CMS-agnostic**, no hard dependencies
+- 🔐 Environment-based configuration for credentials, S3 buckets, and storage mode
+- 📚 Includes **documentation**, **testing**, and **integration support**
+
+---
+
+## 🧱 Architecture
+
+```plaintext
+                ┌────────────────────────────────────────────┐
+                │                    CMS                    │
+                │      (e.g., Directus, WordPress, etc.)     │
+                └──────────────┬─────────────┬───────────────┘
+                               │             │
+                     Shares storage    Optional webhook
+                         (S3 or volume)     trigger
+                               │
+               ┌──────────────▼────────────────────────────┐
+               │               Docker Container            │
+               │ ┌────────────┐  ┌────────────┐ ┌────────┐ │
+               │ │  IIPImage  │  │ Converter  │ │ Cache  │ │
+               │ └────────────┘  └────────────┘ └────────┘ │
+               │      Serves IIIF / pyramid TIFFs          │
+               └────────────────────────────────────────────┘
+```
+
+---
+
+## ⚙️ Configuration
+
+Environment variables to support flexibility:
+
+| Variable               | Description                        |
+|------------------------|------------------------------------|
+| `STORAGE_MODE`         | `s3` or `volume`                   |
+| `S3_BUCKET`            | S3 bucket name (if using S3)       |
+| `S3_REGION`            | AWS region                         |
+| `AWS_ACCESS_KEY_ID`    | AWS credentials                    |
+| `AWS_SECRET_ACCESS_KEY`| AWS credentials                    |
+| `CACHE_PATH`           | Local path for caching             |
+| `TIFF_COMPRESSION`     | e.g., `webp`, `jpeg`, `none`       |
+
+---
+
+## 🖼️ Image Specs
+
+- **Typical input sizes**: 10MB–300MB
+- **Max image**: 300MB (original TIFFs)
+- **Conversion time goal**: ~3s for small images (~10MB)
+- **Pyramid TIFF** used for IIIF
+- **WebP** can be used to reduce size (e.g., 300MB ➝ 30MB)
+
+---
+
+## 🧪 Included in Delivery
+
+- ✅ Docker image & scripts
+- ✅ Setup/config documentation
+- ✅ S3 & volume-based config support
+- ✅ Example Kubernetes deployment file (optional)
+- ✅ Instructions to trigger conversion from external systems
+- ✅ Maintenance & support
+- ✅ Quote: **€4000 all-inclusive**
