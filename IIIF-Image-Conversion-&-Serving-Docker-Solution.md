@@ -78,4 +78,3 @@ Environment variables to support flexibility:
 - ✅ Example Kubernetes deployment file (optional)
 - ✅ Instructions to trigger conversion from external systems
 - ✅ Maintenance & support
-- ✅ Quote: **€4000 all-inclusive**
