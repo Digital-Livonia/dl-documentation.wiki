@@ -26,7 +26,7 @@ This project delivers a **self-contained Docker-based image processing and servi
 
 ```plaintext
                 ┌────────────────────────────────────────────┐
-                │                    CMS                    │
+                │                    CMS                     │
                 │      (e.g., Directus, WordPress, etc.)     │
                 └──────────────┬─────────────┬───────────────┘
                                │             │
@@ -39,7 +39,7 @@ This project delivers a **self-contained Docker-based image processing and servi
                │ │  IIPImage  │  │ Converter  │ │ Cache  │ │
                │ └────────────┘  └────────────┘ └────────┘ │
                │      Serves IIIF / pyramid TIFFs          │
-               └────────────────────────────────────────────┘
+               └───────────────────────────────────────────┘
 ```
 
 ---
@@ -51,10 +51,11 @@ Environment variables to support flexibility:
 | Variable               | Description                        |
 |------------------------|------------------------------------|
 | `STORAGE_MODE`         | `s3` or `volume`                   |
+| `VOLUME_PATH`          | requred if `STORAGE_MODE = volume` |
 | `S3_BUCKET`            | S3 bucket name (if using S3)       |
 | `S3_REGION`            | AWS region                         |
-| `AWS_ACCESS_KEY_ID`    | AWS credentials                    |
-| `AWS_SECRET_ACCESS_KEY`| AWS credentials                    |
+| `S3_ACCESS_KEY_ID`     | AWS credentials                    |
+| `S3_SECRET_ACCESS_KEY` | AWS credentials                    |
 | `CACHE_PATH`           | Local path for caching             |
 | `TIFF_COMPRESSION`     | e.g., `webp`, `jpeg`, `none`       |
 
