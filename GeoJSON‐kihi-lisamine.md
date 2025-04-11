@@ -8,7 +8,7 @@
    Salvesta loodud andmed GeoJSON formaadis. Veendu, et:
 
    - Kodeering on **UTF-8**.
-   - Projektsioon on **EPSG:4326**. <- See oluline TopoJSONi puhul, muidu jäta Eesti süsteemi 
+   - Projektsioon on **EPSG:4326**. <- See oluline TopoJSONi puhul, **muidu jäta Eesti süsteemi EPSG:3301 ** 
    - Koordinaatide täpsus on **5** kohta pärast koma.
 
 4. **Kui on tegu polügonkihiga, millel on ühised piirid**, võib olla otstarbekas teisendada GeoJSON andmed TopoJSON-iks. TopoJSON aitab vähendada failisuurust ja säilitab ühised piirid täpsemalt. Selleks:
