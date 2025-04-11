@@ -41,6 +41,8 @@ This project delivers a **self-contained Docker-based image processing and servi
                │      Serves IIIF / pyramid TIFFs          │
                └───────────────────────────────────────────┘
 ```
+## Initial idea of file creation logic
+![Screenshot 2025-04-11 at 10 29 03](https://github.com/user-attachments/assets/ee6094a3-4249-4e17-8b58-81bb0d606a65)
 
 ---
 
