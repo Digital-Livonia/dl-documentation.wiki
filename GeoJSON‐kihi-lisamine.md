@@ -42,7 +42,7 @@ Kui täidad uue kihi lisamise ankeeti, pead täitma järgmised väljad:
 - **Silt**: Kihi nimi, mis kuvatakse kaardil.
 - **Tõlked (Silt)**: Kihi nime tõlked teistes keeltes, kui see on vajalik.
 - **URL**: GeoJSON või TopoJSON faili URL.
-- **Projektsioon**: Tavaliselt EPSG:4326.
+- **Projektsioon**: Kihi projetsiooon (tundub et hetkel seda siiski kuskil ei kasutata kaardirakenduses, lihtsalt informatiivne).
 - **Läbipaistvus**: Kihi läbipaistvuse tase, väärtus vahemikus 0 kuni 1.
 - **Stiil**: Kihi stiili määratlused (näiteks värv, joone paksus jne). [Stiili formaat](https://openlayers.org/en/latest/apidoc/module-ol_style_flat.html) on kirjeldatud Openlayers'i poolt. Siin näide:
   ```
