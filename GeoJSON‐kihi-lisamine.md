@@ -12,6 +12,7 @@
    - Koordinaatide täpsus on **5** kohta pärast koma.
    - Kaardiprojekti -ja kihi projektsioon EPSG:3301
 
+   `Pärast eksporti veendu, et faililaiend oleks .json, näiteks kiht.json`
 4. **Kui on tegu polügonkihiga, millel on ühised piirid**, võib olla otstarbekas teisendada GeoJSON andmed TopoJSON-iks. TopoJSON aitab vähendada failisuurust ja säilitab ühised piirid täpsemalt. Selleks:
 
    1. **Aseta GeoJSON fail(id) vastavasse andmete kausta**  
