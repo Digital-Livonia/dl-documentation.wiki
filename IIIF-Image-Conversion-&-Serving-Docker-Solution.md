@@ -75,20 +75,19 @@ Environment variables to support flexibility:
 
 ## ♻️ Image handling usecases
 
-### Use case 1 (any CMS)
+### Use case 1: any CMS
 
 - CMS uses S3 for file storage
 - User uploads images bulk using CMS upload functionality
 - Pyramid tif is generated (by our new solution)
 - Original images will be kept and indexed by CMS
 
-### Use case 2 (WP + WP-image-server plugin)
+### Use case 2: WP + WP-image-server plugin
 
 - CMS uses local file storage
 - User uploads images bulk using CMS upload functionality
 - Pyramid tif is generated (eiter by WP plugin or by our new solution)
 - Original files and WP-generated files are deleted by the WP plugin
-
 
 ---
 
