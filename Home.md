@@ -1,1 +1,36 @@
-Welcome to the dl-documentation wiki!
+## 🚀 ETAIS Kubernetes Cluster
+
+- [Environments and Deployment](https://github.com/Digital-Livonia/Project-Management/wiki/DevOps)
+
+## 🧠 EDTF (Extended Date/Time Format)
+
+- [Flow Setup](https://github.com/Digital-Livonia/Project-Management/wiki/Directus-Flows-for-Parsing-EDTF-Values)  
+- Supported Markup _(documentation pending)_
+
+## 🗂️ Directus
+
+- [Collections](Collections)
+- [Views](Views)
+- [IIIF Configuration](IIIF-Configuration)
+- [Presets](Presets)
+- [Users](Users)
+- [Roles and Policies](Roles-and-Policies)
+
+## 📝 Annotations
+
+- [ALTO XML Annotations](Alto-XML-Annotations)
+- [Annotation Indexing](Annotation-Indexing)
+
+## 🖼️ Image Viewers
+
+- [Mirador for IIIF](Mirador-Viewer)
+- [Relight for RTI](Relight-Viewer)
+
+## 🧩 Extensions
+
+- [IIIF API (Presentation)](IIIF-API-Presentation)
+
+
+## 🖥️ IIP Image Server
+
+- [Directus Communication with IIP](Directus-IIP-Integration)
