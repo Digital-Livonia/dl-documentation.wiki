@@ -1,6 +1,6 @@
 ## 🚀 ETAIS Kubernetes Cluster
 
-- [Environments and Deployment](https://github.com/Digital-Livonia/Project-Management/wiki/DevOps)
+- [Environments and Deployment (requires repo access)](https://github.com/Digital-Livonia/Project-Management/wiki/DevOps)
 
 ## 🧠 EDTF (Extended Date/Time Format)
 
