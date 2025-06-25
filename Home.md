@@ -37,4 +37,4 @@
 
 ## dl.tlu.ee website
 
-- 🔍 [Search](Search-Logic)
+- 🔍 [Search](Search-Query-Logic)
