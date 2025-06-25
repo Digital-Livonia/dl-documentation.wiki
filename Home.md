@@ -35,6 +35,6 @@
 
 - [Directus Communication with IIP](Directus-IIP-Integration)
 
-## dl.tlu.ee website
+## 🌐 dl.tlu.ee website
 
 - 🔍 [Search](Search-Query-Logic)
