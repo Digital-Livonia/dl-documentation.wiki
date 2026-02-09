@@ -5,7 +5,7 @@
 ## 🧠 EDTF (Extended Date/Time Format)
 
 - [Flow Setup](https://github.com/Digital-Livonia/Project-Management/wiki/Directus-Flows-for-Parsing-EDTF-Values)  
-- [EDTF examples](https://github.com/Digital-Livonia/Project-Management/wiki/EDTF-examples)
+- [EDTF examples](https://github.com/Digital-Livonia/dl-documentation/wiki/EDTF-examples)
 
 ## 🗂️ Directus
 
