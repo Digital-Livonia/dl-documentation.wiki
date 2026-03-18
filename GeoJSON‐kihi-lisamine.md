@@ -52,6 +52,8 @@ Kui täidad uue kihi lisamise ankeeti, pead täitma järgmised väljad:
   ```
 ![Screenshot 2024-11-25 at 12 22 50](https://github.com/user-attachments/assets/11adf2d2-ef08-49cc-8881-00d12c0c9e0c)
 
+> **NB:** Kui stiil on vigane, võib kogu kaardirakendus "katki" minna. Näiteks kui värvikood on vigane, #000000 asemel #00000 (liiga lühike, peab olema 6 numbrit), või #00000001 (liiga pikk)
+
 Lisaks saab määrata:
 - **Maksmaalne suumi aste** - väärtus vahemikus 0(kogu maailm)-20 (maksimaalne suurendus)
 - **Minimaalne suumi aste** - väärtus vahemikus 0(kogu maailm)-20 (maksimaalne suurendus)
