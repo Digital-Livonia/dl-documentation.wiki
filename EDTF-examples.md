@@ -1,71 +1,119 @@
-| Ebakindlus | EDTF | Selgitus |
-|------------|-------------|---------------------------|
-| **Enne** (enne antud aastat) | `..1700` | Mis tahes aeg **enne 1700** (täpne aasta teadmata). |
-| **Enne** (avaneb algus, lõpp on 1700) | `../1700` | **Enne 1700** – avatud algus, lõpp on 1700. |
-| **Pärast** (alates antud aastast) | `1700/` | **Alates 1700** (või “pärast 1700”). |
-| **Mitte enne** (on/after) | `1700/` | **Alates 1700** – sama kui “pärast 1700”. |
-| **Mitte pärast** (on/before) | `/1700` | **Enne 1700** – avatud algus, lõpp on 1700. |
-| **Umbes** (algus) | `1700~` | Ligikaudu 1700 (võib olla paar aastat varem või hiljem). |
-| **Umbes** (lõpp) | `1800~` | Ligikaudu 1800. |
-| **Ebakindel** (algus) | `1700?` | Võib‑olla 1700, kuid pole kindel. |
-| **Ebakindel** (lõpp) | `1800?` | Võib‑olla 1800, kuid pole kindel. |
-| **Hulk** – üksikvalik | `[1556,1557]` | Täpne aasta on **1556 või 1557** (üks neist, kuid täpset ei tea). |
-| **Hulk intervallis** – algus teada, lõpp on hulk | `1541-07-23/[1556,1557]` | Algus 23 juuli 1541, lõpp **1556 või 1557**. |
-| **Hulk koos ligikaudsusega** | `[1556~,1557~]` | Ligikaudu 1556 **või** ligikaudu 1557. |
-| **“Mitte enne” + ligikaudne** | `1700~/` | **Alates ligikaudselt 1700** (algus võib olla veidi varasem või hilisem). |
-| **“Mitte pärast” + ebakindel** | `/1800?` | **Enne võib‑olla 1800** – “kuni võib‑olla 1800”. |
-| **Segatud kvalifikaatorid** | `..1700?/1800~` | Enne või võib‑olla 1700 (avaldatud algus) kuni **ligikaudu 1800**. |
-| **Avatud algus, hulk lõpp, ebakindel** | `..1700/[1800?,1801?]` | Enne 1700 (algus teadmata) ja lõpp **1800 või 1801**, mõlemad ebakindlad. |
-| **Avatud lõpp, hulk algus, ligikaudne** | `[1590~,1592~]..` | Algus **ligikaudselt 1590 või 1592**, lõpp teadmata (kestab edasi). |
-| **Mõlemad otsad ligikaudsed** | `1700~/1800~` | **Ligikaudu 1700 – ligikaudu 1800**. |
+# EDTF (ISO 8601-2:2019) formaatide viide
+
+EDTF on rahvusvaheline standard ajalooliste ja ebakindlate kuupäevade kodeerimiseks.
 
 ---
 
-## UI‑renderdamise juhised
+## Avatud intervallid (Level 1)
 
-| Sümbol | Soovitatav silt (tooltip) |
-|--------|--------------------------|
-| `..`   | “enne …” |
-| `..YYYY` | “enne YYYY” |
-| `YYYY..` | “pärast YYYY” |
-| `YYYY/` | “alates YYYY” |
-| `/YYYY` | “enne YYYY” |
-| `~`    | “≈” (ligikaudne) |
-| `?`    | “võib‑olla” |
-| `[a,b]`| “a või b (tuletatud)” |
-| `/`    | intervalli eraldaja |
+Avatud intervall tähendab, et üks ots on teadmata. Standard kasutab ``..`` avatud otsa tähistamiseks **koos kaldkriipsuga**.
 
-**Näited renderdamisest**
+| Tähendus | EDTF | Selgitus |
+|----------|------|----------|
+| **Algus teadmata, lõpp teada** | `../1700` | Kuni 1700 – algus teadmata. Lühend: `/1700` |
+| **Algus teada, lõpp teadmata** | `1700/..` | Alates 1700 – lõpp teadmata. Lühend: `1700/` |
 
-| EDTF | UI‑kuva | Tooltip |
-|------|---------|---------|
-| `..1700` | **enne 1700** | `..1700` |
-| `1700~/1800~` | **≈ 1700 – ≈ 1800** | `1700~/1800~` |
-| `[1556,1557]` | **1556 või 1557** | `[1556,1557]` |
+> `../YYYY` ja `/YYYY` on samaväärsed; `YYYY/..` ja `YYYY/` samuti.
+
+---
+
+## Ebakindlus ja ligikaudsus (Level 1)
+
+Kvalifikaatoreid saab lisada üksikule kuupäevale või intervalli kummale otsale.
+
+| Tähendus | EDTF | Selgitus |
+|----------|------|----------|
+| **Ligikaudne** | `1700~` | Ligikaudu 1700 (mõni aasta varem/hiljem). |
+| **Ebakindel** | `1700?` | Võib-olla 1700, kuid pole kindel. |
+| **Ebakindel ja ligikaudne** | `1700%` | Ligikaudu 1700, täpsus samuti ebakindel. |
+
+---
+
+## Intervallid kvalifikaatoritega (Level 1)
+
+| Tähendus | EDTF | Selgitus |
+|----------|------|----------|
+| **Mõlemad otsad ligikaudsed** | `1700~/1800~` | Ligikaudu 1700 – ligikaudu 1800. |
+| **Algus ebakindel, lõpp ligikaudne** | `1700?/1800~` | Võib-olla 1700 kuni ligikaudu 1800. |
+| **Algus ligikaudne, lõpp teadmata** | `1700~/..` | Alates ligikaudselt 1700 (lõpp teadmata). |
+| **Algus teadmata, lõpp ebakindel** | `../1800?` | Kuni võib-olla 1800 (algus teadmata). |
+
+---
+
+## Hulgad (Level 2)
+
+| Tähendus | EDTF | Selgitus |
+|----------|------|----------|
+| **Üks täpne valik** | `[1556,1557]` | Täpne aasta on **1556 või 1557** – üks neist, kuid täpset ei tea. |
+| **Kõik loetletud** | `{1556,1557}` | Aasta hõlmab **nii 1556 kui 1557** (mitu kehtivat väärtust). |
+| **Hulk ligikaudsete väärtustega** | `[1556~,1557~]` | Ligikaudu 1556 **või** ligikaudu 1557. |
+
+---
+
+## Mittestandardsed vormid
+
+Järgmised vormid **ei ole** ISO 8601-2 standard ja võivad puruneda teistes EDTF-tööriistades:
+
+| Mittestandard | Korrektne EDTF | Probleem |
+|--------------|----------------|----------|
+| `..1700` | `../1700` | `..YYYY` ilma kaldkriipsuta pole EDTF süntaks. |
+| `1700..` | `1700/..` | `YYYY..` ilma kaldkriipsuta pole EDTF süntaks. |
+| `..1700?/1800~` | `../1700?` | Kvalifikaator avatud otsa `..` kõrval ei ole standardne. |
+| `1541-07-23/[1556,1557]` | (kaks eraldi välja) | Hulk intervalli otspunktina pole standard. |
+
+> **Märkus:** See parser toetab `..YYYY` käsitlusena "enne YYYY" mugavuse pärast, kuid andmetes eelistada standardset `../YYYY`.
+
+---
+
+## Sümbolite tähendused
+
+| Sümbol | Tähendus | Näide |
+|--------|----------|-------|
+| `..` | Avatud/teadmata piir (koos `/`) | `../1700`, `1700/..` |
+| `/` | Intervalli eraldaja | `1700/1800` |
+| `~` | Ligikaudne (approximate) | `1700~` |
+| `?` | Ebakindel (uncertain) | `1700?` |
+| `%` | Ebakindel ja ligikaudne | `1700%` |
+| `[a,b]` | Üks väärtus hulgast | `[1556,1557]` |
+| `{a,b}` | Kõik väärtused hulgast | `{1556,1557}` |
+
+---
+
+## Näited renderdamisest
+
+| EDTF | Eestikeelne kuva |
+|------|-----------------|
+| `../1700` | enne 1700 |
+| `1700/..` | alates 1700 |
+| `1700~` | ligikaudu 1700 |
+| `1700?` | arvatavasti 1700 |
+| `1700%` | ligikaudu arvatavasti 1700 |
+| `1700~/1800~` | ligikaudu 1700 – ligikaudu 1800 |
+| `[1556,1557]` | 1556 või 1557 |
 
 ---
 
 ## Kiire valideerimisnipp (Python)
 
 ```python
-# Paigalda raamatukogu:
 # pip install edtf
 
 from edtf import parse_edtf
 
 samples = [
-    "..1700",
     "../1700",
-    "1700/",
-    "/1700",
+    "1700/..",
     "1700~",
-    "1800?",
+    "1700?",
+    "1700%",
     "[1556,1557]",
-    "1541-07-23/[1556,1557]",
-    "..1700?/1800~",
+    "{1556,1557}",
     "1700~/1800~",
+    "../1800?",
+    "1700?/1800~",
 ]
 
 for s in samples:
     obj = parse_edtf(s)
     print(f"{s:20} -> {obj}")
+```
