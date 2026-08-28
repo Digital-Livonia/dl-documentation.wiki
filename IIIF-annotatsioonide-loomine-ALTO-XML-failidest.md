@@ -1,6 +1,6 @@
 ## New (recommended) workflow: automatic conversion in Directus
 
-Running the XSLT/Python script by hand (sections 1-5 below) still exists as a fallback, but for regular use there's now a button inside Directus that does the whole process (convert + upload + link + search indexing) automatically.
+Running the XSLT/Python script by hand (the Manual method section below) still exists as a fallback, but for regular use there's now a button inside Directus that does the whole process (convert + upload + link + search indexing) automatically.
 
 ### 1. Export ALTO XML from Transkribus
 
@@ -41,57 +41,57 @@ The button/automation requires that Directus's `IIIF_settings` collection has th
 
 The section below describes the manual XSLT/Python script conversion — useful if the automation above isn't available yet for your environment/collection, or if the conversion needs to happen outside Directus.
 
-## 1. Mis on ALTO XML failid ja IIIF annotatsioonid?
-ALTO (Analyzed Layout and Text Object) XML failid sisaldavad skaneeritud dokumentide tekstisisu ja paigutuse andmeid. IIIF (International Image Interoperability Framework) annotatsioonid võimaldavad dokumentide kuvamist ja tekstide esitlemist IIIF standardi järgi.
+## What are ALTO XML files and IIIF annotations?
+ALTO (Analyzed Layout and Text Object) XML files contain the text content and layout data of scanned documents. IIIF (International Image Interoperability Framework) annotations allow documents to be displayed and their text presented according to the IIIF standard.
 
-Siin käsitleme protsessi, kuidas ALTO XML failidest luua IIIF annotatsioone, kasutades olemasolevaid tööriistu ja protseduure.
+This section covers the process of creating IIIF annotations from ALTO XML files, using existing tools and procedures.
 
-## 2. Failide struktuur ja nimetamine
-Kuna tegemist on dokumentide ja nende metainformatsioonide haldamisega, on oluline, et failide nimed oleksid järjepidevad, et neid saaks õigesti siduda.
+## File structure and naming
+Since this involves managing documents and their metadata, it's important that filenames are consistent so they can be linked correctly.
 
-**Näide failide nimedest**:
-- Kujutis: `tla0230_001_0000ae2_00001_t.jpg`
-- ALTO XML fail: `tla0230_001_0000ae2_00001_t.xml`
-- IIIF annotatsioonide JSON fail: `tla0230_001_0000ae2_00001_t.json`
+**Example filenames**:
+- Image: `tla0230_001_0000ae2_00001_t.jpg`
+- ALTO XML file: `tla0230_001_0000ae2_00001_t.xml`
+- IIIF annotations JSON file: `tla0230_001_0000ae2_00001_t.json`
 
-Kõik failid peavad olema samade nimedega, et neid oleks võimalik korrektselt ühendada ja töödelda.
+All files must share the same name so they can be correctly linked and processed.
 
-## 3. ALTO XML failide töötlemine ja IIIF annotatsioonide loomine
-Alustame ALTO XML failide töötlemisest IIIF annotatsioonide loomiseks.
+## Processing ALTO XML files and creating IIIF annotations
+Let's start with processing ALTO XML files to create IIIF annotations.
 
-### 3.1 ALTO failide teisendamine IIIF annotatsioonideks
-- Lae alla [ALTO2IIIF annotations stiil](https://glenrobson.github.io/iiif_stuff/alto2annotations/annotationListNoArt.xsl).
-- Kasuta [lehel](https://glenrobson.github.io/iiif_stuff/alto2annotations/) olevat juhist faili protsessimisks
+### 1. Converting ALTO files to IIIF annotations
+- Download the [ALTO2IIIF annotations stylesheet](https://glenrobson.github.io/iiif_stuff/alto2annotations/annotationListNoArt.xsl).
+- Use the instructions on [the page](https://glenrobson.github.io/iiif_stuff/alto2annotations/) to process the file
 
-Kui kasutad versioon 3 annotatsioonie, siis:
-- Lae alla [alto2annosv3 stiil](https://glenrobson.github.io/iiif_stuff/alto2annotations/alto2annosv3.xsl).
-- Kasuta [lehel](https://glenrobson.github.io/iiif_stuff/alto2annotations/) olevat juhist faili protsessimisks
-- Ja väike kommentaar Glenilt:
+If you're using version 3 annotations:
+- Download the [alto2annosv3 stylesheet](https://glenrobson.github.io/iiif_stuff/alto2annotations/alto2annosv3.xsl).
+- Use the instructions on [the page](https://glenrobson.github.io/iiif_stuff/alto2annotations/) to process the file
+- And a small comment from Glen:
   _For the alto2annosv3.xsl I would check this line: https://github.com/glenrobson/iiif_stuff/blob/ce335833444de9866cf9a7f17b1292c02bf1dac6/alto2annotations/alto2annosv3.xsl#L3 which specifies which version of alto you are using. If you are getting no results its likely you are using 4 rather than 3. Note your manifest is version 2 so I would stick with the annotationListNoArt.xsl as that generates version 2 annotations.
 Regarding the different image sizes that is a common issue. For the noArt xslt you can pass in xRatio and yRatio to convert the alto coordinates to the image coordinates._
 
-Kui sul on rohkem kui üks fail:
-- [Laadi alla Pythoni skript](https://github.com/Digital-Livonia/python-scripts/blob/main/alto2anno.py) mis võimaldab teisendada terve kausta sisu
-- Muuda skriptis muutujaid vastavalt vajadusele
+If you have more than one file:
+- [Download the Python script](https://github.com/Digital-Livonia/python-scripts/blob/main/alto2anno.py) which lets you convert the contents of a whole folder
+- Adjust the variables in the script as needed
 
-### 3.3 IIIF annotatsioonide ja kujutiste ühendamine
-- Veendu, et iga ALTO XML failiga oleks seotud vastav kujutis ja annotatsioonide JSON fail.
-- Failide nimed peavad olema identsed, nagu eelnevalt näidatud, et neid oleks lihtne omavahel siduda ja töödelda.
+### 2. Linking IIIF annotations with images
+- Make sure each ALTO XML file has a corresponding image and annotations JSON file.
+- Filenames must be identical, as shown earlier, so they're easy to link and process together.
 
-## 4. Failide üleslaadimine Directusesse
+## Uploading files to Directus
 
-### 4.1 Failide üleslaadimine
-- Annotatsioone ei saa lisada kõikidele kirjetele. Veendu, et antud kirje tüüb toetab annotasioone.
-- Kui sul on rohkem kui 50 faili, tuleb need jagada mitmeks üleslaadimisprotsessiks.
-  > Loodetavasti see ajutine nähtus
+### 1. Uploading the files
+- Annotations can't be added to every record. Make sure the record type supports annotations.
+- If you have more than 50 files, you'll need to split them into multiple upload batches.
+  > Hopefully this is a temporary limitation
 
-Failide järjekord Directuses pole oluline. Kuvmiseks ja annotatsioonide loomisel sorteeritakse failid alfabeetiliselt. 
-> **Pane tähele:** Algsete pildifailide nimetamisel on oluline arvestada sellega, et alfabeetilisel järjestamisel oleks failide järjekord (leheküljelisus) õige.
+The order of files in Directus doesn't matter. For display and annotation creation, files are sorted alphabetically.
+> **Note:** When naming the original image files, make sure their alphabetical order matches the correct page order.
 
 ![Screenshot 2025-01-28 at 14 09 27](https://github.com/user-attachments/assets/56089ba4-d789-4b0a-96cd-729bcc666860)
 
 
-## 5. Kujutiste ja annotatsioonide kuvamine
-Kui failid on üles laaditud ja seostatavad, saad neid kasutada dokumendis, et kuvada kujutisi koos vastavate IIIF annotatsioonidega.
-[Siin näide](https://dl.tlu.ee/source-editions/tallinna-rae-parandiloend/20?miradorPage=9).
+## Displaying images and annotations
+Once the files are uploaded and linked, you can use them in the document to display images together with their corresponding IIIF annotations.
+[Example here](https://dl.tlu.ee/source-editions/tallinna-rae-parandiloend/20?miradorPage=9).
 ![Screenshot 2025-01-28 at 14 12 25](https://github.com/user-attachments/assets/c3e14a9f-5698-4e41-9836-3ef3d2995328)
