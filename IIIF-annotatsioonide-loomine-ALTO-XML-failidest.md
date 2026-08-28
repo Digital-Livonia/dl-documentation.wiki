@@ -1,20 +1,20 @@
-## 0. New (recommended) workflow: automatic conversion in Directus
+## New (recommended) workflow: automatic conversion in Directus
 
 Running the XSLT/Python script by hand (sections 1-5 below) still exists as a fallback, but for regular use there's now a button inside Directus that does the whole process (convert + upload + link + search indexing) automatically.
 
-### 0.1 Export ALTO XML from Transkribus
+### 1. Export ALTO XML from Transkribus
 
 - Open the document/collection in Transkribus.
 - Use the **Export** function and choose **ALTO XML** as the output format (not PAGE XML).
 - Download the resulting file(s) — usually one ALTO XML file per page, as a zip archive for the whole document.
 
-### 0.2 Upload the ALTO files to the record in Directus
+### 2. Upload the ALTO files to the record in Directus
 
 - Open the record (e.g. in the `magistraat` collection) in the Directus admin interface.
 - Upload the ALTO XML files from Transkribus to the record's **`alto_files`** field (not `files` or `annotations` — those are separate).
 - **Filenames matter**: each ALTO XML file's name must exactly match the name of the page image it belongs to (e.g. image `0001_001.jpg` ↔ ALTO `0001_001.xml`). This is the same requirement as the manual method below — the system matches annotations to images by filename.
 
-### 0.3 Click the "Annotator: run alto2anno" button
+### 3. Click the "Annotator: run alto2anno" button
 
 - The record view (action bar/sidebar) has a button **"Annotator: run alto2anno"**.
 - Click it. This runs a Directus Flow that:
@@ -26,12 +26,12 @@ Running the XSLT/Python script by hand (sections 1-5 below) still exists as a fa
 
 Clicking the button is **synchronous** — the browser waits until all pages have been processed (can take a while for records with many pages).
 
-### 0.4 Check the result
+### 4. Check the result
 
 - Open the record's IIIF manifest in Mirador and click on an annotation — a colored highlight box should appear on the image.
 - Try a search: `https://db.dl.tlu.ee/iiif/search/magistraat/{id}?q=some-word-from-the-text`.
 
-### 0.5 If the collection isn't set up yet
+### 5. If the collection isn't set up yet
 
 The button/automation requires that Directus's `IIIF_settings` collection has the field names `alto_files` and `annotation_files` configured for that collection. The technical details and setup (Directus Flows, service, tokens) are documented in the [`Digital-Livonia/alto2anno`](https://github.com/Digital-Livonia/alto2anno) repository, in `service/FLOWS.md`.
 
