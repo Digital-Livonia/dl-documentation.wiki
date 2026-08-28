@@ -16,10 +16,9 @@
 - [Users](Users)
 - [Roles and Policies](Roles-and-Policies)
 
-## 📝 Annotations
+## Annotations
 
-- [ALTO XML Annotations](Alto-XML-Annotations)
-- [Annotation Indexing](Annotation-Indexing)
+- [ALTO XML → IIIF Annotations (incl. search indexing)](IIIF-annotatsioonide-loomine-ALTO-XML-failidest)
 
 ## 🖼️ Image Viewers
 
