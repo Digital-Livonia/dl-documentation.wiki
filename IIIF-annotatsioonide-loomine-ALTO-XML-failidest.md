@@ -1,3 +1,48 @@
+## 0. Uus (soovitatud) töövoog: automaatne teisendus Directuses
+
+> **Praegu saadaval ainult dev keskkonnas (`dev.db.dl.tlu.ee`), `magistraat` kollektsioonil.** Prod'i pole veel viidud. Kui kirje kollektsioon pole selleks seadistatud (vt allpool), siis nuppu ei kuva või see ebaõnnestub.
+
+Käsitsi XSLT/Pythoni skripti jooksutamine (sektsioonid 1-5 allpool) on endiselt olemas varumeetodina, aga tavakasutuse jaoks on nüüd olemas Directuse-sisene nupp, mis teeb kogu protsessi (teisendus + üleslaadimine + sidumine + otsingu indekseerimine) automaatselt.
+
+### 0.1 Ekspordi ALTO XML Transkribusest
+
+- Ava dokument/kollektsioon Transkribuses.
+- Kasuta **Export** funktsiooni ja vali väljundformaadiks **ALTO XML** (mitte PAGE XML).
+- Lae alla tekkinud fail(id) — tavaliselt üks ALTO XML fail lehekülje kohta, zip-arhiivina kogu dokumendi jaoks.
+
+### 0.2 Laadi ALTO failid Directusesse kirje juurde
+
+- Ava kirje (nt `magistraat` kollektsioonis) Directuse admin liideses.
+- Laadi Transkribusest saadud ALTO XML failid kirje **`alto_files`** väljale (mitte `files` ega `annotations` väljale — need on eraldi).
+- **Failinimed on olulised**: iga ALTO XML faili nimi peab täpselt vastama sellele lehekülje pildifaili nimele, millega see seondub (nt pilt `0001_001.jpg` ↔ ALTO `0001_001.xml`). See on sama nõue, mis kehtib ka vanas käsitsi-meetodis (vt sektsioon 2 allpool) — süsteem sobitab annotatsioonid piltidega failinime järgi.
+
+### 0.3 Vajuta nuppu "Annotator: run alto2anno"
+
+- Kirje vaates (action-bar/külgpaneel) on nupp **"Annotator: run alto2anno"**.
+- Vajuta seda. See käivitab Directus Flow, mis:
+  1. Loeb kirje küljest kõik `alto_files`.
+  2. Saadab need teisendusteenusele (loob IIIF annotatsiooni JSON-failid).
+  3. Laeb tekkinud failid Directusesse tagasi.
+  4. **Lingib** need kirje `annotations` väljale — **vanad annotatsioonifailid ainult eemaldatakse seosest, neid ei kustutata** (turvalisuse pärast, kuna dev ja prod jagavad sama failihoidlat).
+  5. Indekseerib teksti automaatselt uuesti otsingu jaoks (`/iiif/search/...`).
+
+Nupu vajutamine on **sünkroonne** — brauser ootab, kuni kõik lehed on läbi töödeldud (võib võtta aega, kui lehekülgi on palju).
+
+### 0.4 Kontrolli tulemust
+
+- Ava kirje IIIF manifest Mirador'is ja klõpsa mõnel annotatsioonil — pildile peaks ilmuma värviline highlight-kast.
+- Proovi otsingut: `https://dev.db.dl.tlu.ee/iiif/search/magistraat/{id}?q=mõni-sõna-tekstist`.
+
+### 0.5 Kui kollektsioon pole veel seadistatud
+
+Nupp/automatsioon eeldab, et Directuse `IIIF_settings` kollektsioonis on antud kollektsiooni jaoks määratud väljanimed `alto_files` ja `annotation_files`. Tehniline detail ja seadistuse ehitamine (Directus Flow'd, teenus, tokenid) on dokumenteeritud repos [`Digital-Livonia/alto2anno`](https://github.com/Digital-Livonia/alto2anno), failis `service/FLOWS.md`.
+
+---
+
+## Käsitsi meetod (varumeetod / teistes keskkondades)
+
+Allolev kirjeldab käsitsi XSLT/Pythoni-skripti teisendust — kasulik, kui automaatika (ülal) pole veel saadaval sinu keskkonnas/kollektsioonil, või teisendust on vaja teha väljaspool Directust.
+
 ## 1. Mis on ALTO XML failid ja IIIF annotatsioonid?
 ALTO (Analyzed Layout and Text Object) XML failid sisaldavad skaneeritud dokumentide tekstisisu ja paigutuse andmeid. IIIF (International Image Interoperability Framework) annotatsioonid võimaldavad dokumentide kuvamist ja tekstide esitlemist IIIF standardi järgi.
 
