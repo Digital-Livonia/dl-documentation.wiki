@@ -37,3 +37,8 @@
 ## 🌐 dl.tlu.ee website
 
 - 🔍 [Search](Search-Query-Logic)
+
+### Applications
+
+- **Money Calculator** (`/calculator`) — Converts historical currency units used in medieval Livonia (e.g. mark, öre, penning) between each other based on defined conversion rates per period. Content (title/description) is managed via a Directus page with slug `calculator`. Accepts decimal input using either comma or period as the separator.
+- **Weight Calculator** (`/weight-calculator`) — Converts medieval Riga weight units (laevanael / ship pound, leisikat, marknaela / mark pound) for the 14th and 15th century periods, all normalized to marknaela as the base unit. Content is managed via a Directus page with slug `weight-calculator`. Like the money calculator, it accepts both comma and period as decimal separators for better usability in Estonian/European locales.
