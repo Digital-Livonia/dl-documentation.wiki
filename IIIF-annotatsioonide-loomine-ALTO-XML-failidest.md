@@ -11,12 +11,17 @@ Running the XSLT/Python script by hand (the Manual method section below) still e
 ### 2. Upload the ALTO files to the record in Directus
 
 - Open the record (e.g. in the `magistraat` collection) in the Directus admin interface.
-- Upload the ALTO XML files from Transkribus to the record's **`alto_files`** field (not `files` or `annotations` — those are separate).
-- **Filenames matter**: each ALTO XML file's name must exactly match the name of the page image it belongs to (e.g. image `0001_001.jpg` ↔ ALTO `0001_001.xml`). This is the same requirement as the manual method below — the system matches annotations to images by filename.
+- Upload the ALTO-XML files from Transkribus to the record's **`ALTO-XML files`** field (not `files` or `annotations` — those are separate).
+  <img width="756" height="361" alt="Screenshot 2026-08-31 at 06 59 26" src="https://github.com/user-attachments/assets/1303afcb-03c7-4cf3-bd99-6271f3360b10" />
+
+- **Filenames matter**: each ALTO-XML file's name must exactly match the name of the page image it belongs to (e.g. image `0001_001.jpg` ↔ ALTO `0001_001.xml`). This is the same requirement as the manual method below — the system matches annotations to images by filename.
 
 ### 3. Click the "Annotator: run alto2anno" button
 
 - The record view (action bar/sidebar) has a button **"Annotator: run alto2anno"**.
+
+  <img width="294" height="414" alt="Screenshot 2026-08-31 at 07 23 41" src="https://github.com/user-attachments/assets/c87a1cb8-b741-4646-9680-1767d82060f2" />
+
 - Click it. This runs a Directus Flow that:
   1. Reads all `alto_files` from the record.
   2. Sends them to the conversion service (produces IIIF annotation JSON files).
