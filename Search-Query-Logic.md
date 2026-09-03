@@ -52,28 +52,27 @@ These are tracked for the planned unified `search_documents` index — see
 ### The `databases` registry
 
 The `databases` collection is the list of browsable datasets — one row per real
-collection or per filtered **view**. A row is **live** when `status = published`.
-(This controls visibility in the web app only; the Directus API is governed by
-roles/policies.)
+collection or per filtered **view**. Its **`status`** decides where the dataset
+is surfaced (this is web-app visibility only; the Directus API is governed by
+roles/policies). The item pages (`/databases/<name>`) work whenever the row
+exists — `status` controls *discovery*:
 
-Two optional boolean fields separate the concerns:
-
-| field | effect when `true` |
-|---|---|
-| `hide_from_grid` | live, but **not** shown in the `/databases/<type>` grid — reached only from the nav menu (e.g. `people`) |
-| `exclude_from_search` | live, but **not** included in global / type search |
-
-Leaving both unset (the default) = shown everywhere.
+| `status` | `/databases/<type>` grid | search |
+|---|---|---|
+| `draft` | — | — |
+| `published` | ✓ | ✓ |
+| `unlisted` | — | ✓ | ← reached from the nav menu, not the grid (e.g. `people`) |
+| `archived` | — | — |
 
 ### Steps for a new collection
 
 1. Add a `databases` row: `name` = the collection or view name, the right
-   `type`, `status = published`.
-2. Set `hide_from_grid` / `exclude_from_search` if you want it out of the grid or
-   out of search.
-3. Add the fields users should find to a **preset** (`list`, `grid`, or `detail`).
+   `type`, and `status`:
+   - `published` — in the grid **and** in search;
+   - `unlisted` — in search only, reached from the nav menu.
+2. Add the fields users should find to a **preset** (`list`, `grid`, or `detail`).
    Plain text fields are then searched automatically.
-4. A **view** is searched with its own filter applied — a record that doesn't
+3. A **view** is searched with its own filter applied — a record that doesn't
    match the view's filter won't be found through it. If every record should be
    reachable, also register the base collection as its own row.
 
