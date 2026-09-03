@@ -35,14 +35,26 @@ For each dataset, the search builds an `OR` over its **preset fields**:
 
 ### Not (yet) searched
 
-- **Classifier values reached through a relation** — occupation (`hasOccupation`),
-  role (`hasRole`), anything whose label lives in `options` → `translations` →
-  `option_value`. The data is there but the site doesn't query it.
+Anything that isn't a plain text column **on the record itself** is currently
+invisible to search:
+
+- **Translated text fields** — a collection's `..._translations` sub-table.
+  Object location (`objects` → Location / "Asukoht"), and any other translatable
+  text, cannot be found. Searching e.g. *Rundāle loss* returns nothing.
+- **Classifier values reached through a relation** — occupation
+  (`hasOccupation`), role (`hasRole`), anything whose label lives in
+  `options` → `translations` → `option_value`. The data is there; the site
+  doesn't query it. So "find everyone whose occupation is *habemeajaja*" does
+  not work.
 - **OCR / annotation text** in the main site search (it *is* searchable inside
-  the viewer).
+  the image viewer).
 - **Dates, geometry, booleans, files.**
 
-These are tracked for the planned unified `search_documents` index — see
+Repeater / multi-select / tag fields **are** searched, but only on the
+collections that have been set up with `search_index` (see below).
+
+All of the above is what the planned unified `search_documents` index will
+fix — see
 [`docs/TODO.md`](https://github.com/Digital-Livonia/dl-app/blob/master/docs/TODO.md).
 
 ---
