@@ -1,216 +1,101 @@
-## 📝 Summary
+# How search works on dl.tlu.ee
 
-The `/search` page performs a multi-source combined search, following these steps:
-
-1. **Server-side data preparation** – Retrieves the search term (`query`) and the number of ETERA dataset results (`eteraCount`).
-2. **Client-side metadata loading** – Loads metadata with preset fields and filters; optionally caches results using `sessionStorage`.
-3. **Search execution** – For each collection, the system dynamically generates filters using the `generateQuery` function that creates `_or`-type search filters based on preset fields.
-4. **Displaying results** – Results are shown per collection. If `eteraCount > 0`, it’s displayed in a separate block.
-
-The search logic is based on preset configurations, filters, and dynamically generated Directus API queries.
+The full technical reference lives in the app repo:
+**[`docs/search-architecture.md`](https://github.com/Digital-Livonia/dl-app/blob/master/docs/search-architecture.md)**
+(entry points, the Directus pipeline, coverage by field type, known gaps,
+the testing plan). This page is the shorter, editor-facing version.
 
 ---
 
-## 🔍 Query Initiation
+## What the search boxes do
 
-The search is triggered by the `SearchBar` component, using the `handleQueryString(queryString)` function to update the URL query parameter. This triggers `router.reload()`, which then calls `getServerSideProps` on the server.
+| Where | What it searches |
+|---|---|
+| **Global search** (`/search`) | every dataset registered in the `databases` collection (see below), collection by collection, **plus** an ETERA hit count as a separate tile |
+| **Type search** (`/databases/search`, `/parchments/search`, …) | the same, limited to one section |
+| **A dataset's list/grid page** (`/databases/<name>?query=`) | just that dataset (or view) |
+| **Texts** (`/texts`) | ETERA only (external) |
+| **Inside the image viewer** | IIIF full-text search over that document's OCR (ETERA's service) |
 
-```js
-const handleQueryString = (queryString) => {
-  setDataItems(null);
-  router.push({ pathname: "/search", query: { query: queryString } }).then(() => {
-    router.reload();
-  });
-};
-```
+Results appear **progressively** — each dataset shows its hits as soon as it
+responds, rather than waiting for the slowest one. The ETERA count comes in on
+its own and never holds the rest up.
 
----
+## What a query actually matches
 
-## ⚙️ `getServerSideProps`
+For each dataset, the search builds an `OR` over its **preset fields**:
 
-This server-side function loads the following:
+- **plain text fields** (`string`, `text`) — substring, case-insensitive
+- **whole numbers** — exact match, only when you typed a number
+- **`search_index`** — a hidden per-collection column that holds the flattened
+  text of that record's **repeater / multi-select / tag fields** (name
+  alternatives, Dublin Core metadata, bindings, …). Kept in sync automatically
+  by the `directus-extension-search-index` hook. This is what makes JSON-field
+  content findable.
 
-- Search query
-- All public databases (`getPublicDatabaseNames`)
-- ETERA result count (via `searchData`)
+### Not (yet) searched
 
-```js
-export async function getServerSideProps({ locale, query }) {
-  const q = query.query ? query.query : null;
-  const publicDatabaseNames = await getPublicDatabaseNames();
-  const eteraResponse = await searchData(q, 1, 1);
-  const eteraCount = eteraResponse.data.results.count;
+- **Classifier values reached through a relation** — occupation (`hasOccupation`),
+  role (`hasRole`), anything whose label lives in `options` → `translations` →
+  `option_value`. The data is there but the site doesn't query it.
+- **OCR / annotation text** in the main site search (it *is* searchable inside
+  the viewer).
+- **Dates, geometry, booleans, files.**
 
-  return {
-    props: {
-      publicDatabaseNames,
-      locale,
-      q,
-      eteraCount,
-    },
-  };
-}
-```
+These are tracked for the planned unified `search_documents` index — see
+[`docs/TODO.md`](https://github.com/Digital-Livonia/dl-app/blob/master/docs/TODO.md).
 
 ---
 
-## 📦 Metadata Loading (useEffect #1)
+## Making a dataset searchable
 
-Once the `relations` context is available, the system calls `handleInitialDataFetch` which loads for each collection:
+### The `databases` registry
 
-- Preset fields (`list`, `grid`, `detail`, `map`)
-- Metadata (via `getCollectionTranslatedFieldsAndSubFields`)
-- Filters (via `getCollectionDataByPresetBookmark`)
+The `databases` collection is the list of browsable datasets — one row per real
+collection or per filtered **view**. A row is **live** when `status = published`.
+(This controls visibility in the web app only; the Directus API is governed by
+roles/policies.)
 
-```js
-useEffect(() => {
-  if (relations) {
-    handleInitialDataFetch();
-  }
-}, [relations]);
-```
+Two optional boolean fields separate the concerns:
 
-Metadata is stored in `sessionStorage` to avoid repeated loading.
+| field | effect when `true` |
+|---|---|
+| `hide_from_grid` | live, but **not** shown in the `/databases/<type>` grid — reached only from the nav menu (e.g. `people`) |
+| `exclude_from_search` | live, but **not** included in global / type search |
 
----
+Leaving both unset (the default) = shown everywhere.
 
-## 🔄 Result Loading (useEffect #2)
+### Steps for a new collection
 
-When both `queryString` and `collectionsData` are available, `handleDataFetch` is executed:
+1. Add a `databases` row: `name` = the collection or view name, the right
+   `type`, `status = published`.
+2. Set `hide_from_grid` / `exclude_from_search` if you want it out of the grid or
+   out of search.
+3. Add the fields users should find to a **preset** (`list`, `grid`, or `detail`).
+   Plain text fields are then searched automatically.
+4. A **view** is searched with its own filter applied — a record that doesn't
+   match the view's filter won't be found through it. If every record should be
+   reachable, also register the base collection as its own row.
 
-- Queries each collection
-- Optionally includes the ETERA block
-- Stores results via `setDataItems`
+### Making a repeater / multi-select / tag field searchable
 
-```js
-useEffect(() => {
-  setDataItems(null);
-  setIsLoading(true);
-  if (queryString && queryString.length && collectionsData) {
-    handleDataFetch(queryString, eteraCount, collectionsData, locale);
-  }
-}, [queryString, collectionsData, locale]);
-```
+Those are stored as JSON and can't be matched directly. They go through the
+`search_index` mechanism:
 
----
+1. Create a `search_index` field on the collection — `text`, interface
+   *input-multiline*, **hidden**, **readonly**.
+2. Grant the **public policy** read access to that field (missing this returns a
+   403 on the whole search — it's a known trap).
+3. Add the collection and its JSON field names to `src/config.js` in
+   [`directus-extension-search-index`](https://github.com/Digital-Livonia/directus-extension-search-index).
+4. Redeploy the hook (that repo's **Deploy** action → `dev`, then `prod`) and run
+   its `scripts/backfill.js` against each environment so existing records get a
+   value.
 
-## 📚 `fetchDataForMultipleCollectionsSearch`
-
-Loops through all collections and calls `getDataForMultipleCollectionsSearch`. If results exist, they are combined:
-
-```js
-export const fetchDataForMultipleCollectionsSearch = async (
-  collectionsData,
-  locale,
-  q,
-) => {
-  const objList = []
-
-  for (const col of collectionsData) {
-    const { idArray, items, filterCount } = await getDataForMultipleCollectionsSearch(col, locale, q);
-
-    if (items && Object.keys(items).length > 0) {
-      const obj = createObjectForMultipleCollectionsSearch(
-        col.collectionLabelWithTranslations,
-        col.collection,
-        col.type,
-        items,
-        idArray,
-        filterCount,
-        col.slug
-      );
-      objList.push(obj);
-    }
-  }
-
-  return objList;
-};
-```
+New records fill `search_index` automatically from then on.
 
 ---
 
-## 🧠 `getDataForMultipleCollectionsSearch`
+## Configuring a collection's presets
 
-This function:
-
-- Calls `generateQuery` to create a search filter
-- Sends a Directus API query using preset fields
-- Returns:
-  - `items`: fields with values
-  - `idArray`: result IDs
-  - `filterCount`: number of matches
-
-It is a core part of building and collecting query results.
-
----
-
-## 🔧 `generateQuery`
-
-A dynamic filter generator that builds an `_or` filter for Directus:
-
-```js
-const generateQuery = (queryFields, query, collection, locale) => {
-  const filters = queryFields.map((field) => {
-    if (field.type === 'text' || field.type === 'string') {
-      return { [field.name]: { _ilike: `%${query}%` } };
-    }
-    if (field.type === 'integer' && !isNaN(query)) {
-      return { [field.name]: { _eq: Number(query) } };
-    }
-    if (field.type === 'translations') {
-      return { [`${field.name}.${locale}`]: { _ilike: `%${query}%` } };
-    }
-    return null;
-  }).filter(Boolean);
-
-  return { _or: filters };
-};
-```
-
----
-
-## 📡 ETERA Query
-
-ETERA data is retrieved through a separate API using `searchData`. It is not part of the Directus collections and is only included if there are results:
-
-```js
-if (eteraCount > 0) {
-  const eteraObj = {
-    collection: "etera",
-    filterCount: eteraCount,
-    data: [],
-    type: "texts",
-  };
-  directusData.unshift(eteraObj);
-}
-```
-
----
-
-## 🖥️ Displaying Results
-
-If `dataItems` exist and `isLoading === false`, each is rendered using `SearchPageResultsElement`:
-
-```js
-{dataItems.map((item, i) => (
-  <SearchPageResultsElement
-    key={`search-result-${i}`}
-    item={item}
-    locale={locale}
-    asPath={asPath}
-    query={queryString}
-  />
-))}
-```
-
----
-
-## 🧾 Final Summary
-
-- The initial query (ETERA + public databases) runs on the server.
-- Metadata and presets are loaded on the client.
-- Filters are dynamically generated using `generateQuery`.
-- Results from multiple collections are combined and displayed.
-- ETERA is a special case: only count is retrieved, but it’s still shown in the UI.
-
-This architecture enables dynamic, localized search across datasets using component- and preset-dependent query logic.
+See [Presets](Presets) and [Views](Views).
