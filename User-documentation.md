@@ -11,9 +11,66 @@ Näide: **29. mai 1383** esitatakse kujul **1383-05-29**
 Märk | Kirjeldus | Näide
 -- | -- | --
 / | kuupäeva vahemik | 1234/1355 - 1234 kuni 1355
-.. | enne või pärast | ../1355 - enne 1355
-| | |1234/.. - pärast 1234
+.. | avatud ots (kuni / alates) | ../1355 - kuni 1355
+| | |1234/.. - alates 1234
+[..X] [X..] | enne / pärast (ajahetk) | [..1355] - enne 1355
+| | |[1234..] - pärast 1234
 ? | ebakindel (uncertain) | 1234?
 ~ | umbes (approximate) | 1234~
 % | ebakindel ja umbes | 1234%
 [ ] | mitu kuupäeva | [1234,1334] - 1234 või 1334
+
+## Enne / pärast ja kuni / alates
+
+Kui kuupäeva üks ots on teadmata, on sellel kaks eri tähendust. Kumba kasutada, sõltub sellest, **mille** kuupäev see on.
+
+| | Tähendus | Kirjuta | Kuvatakse |
+|---|---|---|---|
+| **Enne** | üks ajahetk jääb antud aasta ette (või sellele) | `[..1448]` | enne 1448 |
+| **Pärast** | üks ajahetk jääb antud aasta taha (või sellele) | `[1262..]` | pärast 1262 |
+| **Kuni** | periood, mis lõpeb antud ajal | `../1525` | kuni 1525 |
+| **Alates** | periood, mis algab antud ajal | `1478/..` | alates 1478 |
+
+### Sünd ja surm: alati enne / pärast
+
+Sünnil ja surmal on üks ajahetk. Kui täpset kuupäeva ei tea, kirjuta **hulk**.
+
+| Allikas ütleb | Sisesta | Kuvatakse |
+|---|---|---|
+| sündinud enne 1448 | `[..1448]` | enne 1448 |
+| surnud pärast 1262 | `[1262..]` | pärast 1262 |
+| surnud enne 13. märtsi 1473 | `[..1473-03-13]` | enne 13. märts 1473 |
+| surnud pärast juunit 1409 | `[1409-06..]` | pärast juuni 1409 |
+| surnud enne 1480, ebakindel | `[..1480?]` | enne arvatavasti 1480 |
+| surnud pärast u 1500, ebakindel | `[1500%..]` | pärast arvatavasti umbes 1500 |
+
+Ära kirjuta sünni/surma kohta `../1448` ega `1262/..`: need loetakse perioodiks ("kuni", "alates").
+
+### Rollid, ametid ja muud sündmused: kuni / alates
+
+Kui rolli või ameti algus või lõpp on teada (nt "oli Vogt kuni 1322", "toomhärra alates 1478"), on see periood. Sündmuste kuupäeva väljale kirjuta **avatud vahemik**.
+
+| Allikas ütleb | Sisesta | Kuvatakse |
+|---|---|---|
+| toomhärra, tegutses kuni 1525 | `../1525` | kuni 1525 |
+| kantor, viimati mainitud 1472 | `../1472` | kuni 1472 |
+| sekretär alates 1477 | `1477/..` | alates 1477 |
+| varahoidja kuni 11. jaanuarini 1411 | `../1411-01-07` | kuni 07. jaanuar 1411 |
+| üliõpilane 1403–1415 | `1403/1415` | 1403 – 1415 |
+
+Ära kirjuta rolli kuupäevaks `[..1525]`: see tähendaks üht ajahetke "enne 1525", mitte rolli perioodi.
+
+### Tehingud ja omand (kinnisvara, pärusraamat): alati enne / pärast
+
+Ostu, müügi või omandamise kuupäev on üks ajahetk, nagu sünd ja surm.
+
+| Allikas ütleb | Sisesta | Kuvatakse |
+|---|---|---|
+| omandatud enne 1543 | `[..1543]` | enne 1543 |
+| omandatud pärast 1511 | `[1511..]` | pärast 1511 |
+
+### Kiire valik
+
+- Üks sündmus ajas (sünd, surm, ost, müük): **enne / pärast**, kirjuta `[..X]` / `[X..]`.
+- Midagi, mis kestab (roll, amet, ametiaeg, omand): **kuni / alates**, kirjuta `../X` / `X/..`.
+- Kui sul on algus **ja** lõpp: tavaline vahemik `1403/1415`.

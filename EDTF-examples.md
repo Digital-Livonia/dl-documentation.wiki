@@ -10,10 +10,22 @@ Avatud intervall tähendab, et üks ots on teadmata. Standard kasutab ``..`` ava
 
 | Tähendus | EDTF | Selgitus |
 |----------|------|----------|
-| **Algus teadmata, lõpp teada** | `../1700` | Kuni 1700 – algus teadmata. Lühend: `/1700` |
-| **Algus teada, lõpp teadmata** | `1700/..` | Alates 1700 – lõpp teadmata. Lühend: `1700/` |
+| **Algus avatud, lõpp teada** | `../1700` | Kuni 1700 (periood, mis lõpeb 1700). Lühend: `/1700` |
+| **Algus teada, lõpp avatud** | `1700/..` | Alates 1700 (periood, mis algab 1700). Lühend: `1700/` |
 
 > `../YYYY` ja `/YYYY` on samaväärsed; `YYYY/..` ja `YYYY/` samuti.
+> **Need on perioodid** (rollid, ametid, sündmused). Sünni, surma ja tehingute "enne"/"pärast" on ajahetk ja kirjutatakse hulgana, vt allpool ja [Kuupäevade sisestamine](User-documentation#enne--pärast-ja-kuni--alates).
+
+---
+
+## Enne ja pärast (ajahetk, Level 2 hulk)
+
+Standardil pole välistavat "enne". Hulga algus või lõpp `..` tähendab "või varasem" / "või hilisem" (LoC: *on or before / on or after*). Kasutame seda sünni, surma ja tehingute puhul.
+
+| Tähendus | EDTF | Selgitus |
+|----------|------|----------|
+| **Enne** | `[..1700]` | Üks ajahetk, 1700 või varasem. |
+| **Pärast** | `[1700..]` | Üks ajahetk, 1700 või hilisem. |
 
 ---
 
@@ -61,7 +73,7 @@ Järgmised vormid **ei ole** ISO 8601-2 standard ja võivad puruneda teistes EDT
 | `..1700?/1800~` | `../1700?` | Kvalifikaator avatud otsa `..` kõrval ei ole standardne. |
 | `1541-07-23/[1556,1557]` | (kaks eraldi välja) | Hulk intervalli otspunktina pole standard. |
 
-> **Märkus:** See parser toetab `..YYYY` käsitlusena "enne YYYY" mugavuse pärast, kuid andmetes eelistada standardset `../YYYY`.
+> **Märkus:** See parser toetab `..YYYY` käsitlusena "kuni YYYY" mugavuse pärast, kuid andmetes eelistada standardset `../YYYY` (periood) või `[..YYYY]` (enne).
 
 ---
 
@@ -69,7 +81,7 @@ Järgmised vormid **ei ole** ISO 8601-2 standard ja võivad puruneda teistes EDT
 
 | Sümbol | Tähendus | Näide |
 |--------|----------|-------|
-| `..` | Avatud/teadmata piir (koos `/`) | `../1700`, `1700/..` |
+| `..` | Avatud piir: `/` kõrval periood, `[ ]` sees enne/pärast | `../1700`, `1700/..`, `[..1700]` |
 | `/` | Intervalli eraldaja | `1700/1800` |
 | `~` | Ligikaudne (approximate) | `1700~` |
 | `?` | Ebakindel (uncertain) | `1700?` |
@@ -83,8 +95,10 @@ Järgmised vormid **ei ole** ISO 8601-2 standard ja võivad puruneda teistes EDT
 
 | EDTF | Eestikeelne kuva |
 |------|-----------------|
-| `../1700` | enne 1700 |
+| `../1700` | kuni 1700 |
 | `1700/..` | alates 1700 |
+| `[..1700]` | enne 1700 |
+| `[1700..]` | pärast 1700 |
 | `1700~` | ligikaudu 1700 |
 | `1700?` | arvatavasti 1700 |
 | `1700%` | ligikaudu arvatavasti 1700 |
