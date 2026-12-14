@@ -4,16 +4,18 @@ EDTF on rahvusvaheline standard ajalooliste ja ebakindlate kuupäevade kodeerimi
 
 ---
 
-## Avatud intervallid (Level 1)
+## Avatud ja teadmata otsaga intervallid (Level 1)
 
-Avatud intervall tähendab, et üks ots on teadmata. Standard kasutab ``..`` avatud otsa tähistamiseks **koos kaldkriipsuga**.
+Standard eristab kahte asja: **avatud** ots (`..` kaldkriipsu kõrval) ja **teadmata** ots (kaldkriipsu kõrval pole midagi).
 
-| Tähendus | EDTF | Selgitus |
+| Tähendus | EDTF | Kuvatakse |
 |----------|------|----------|
-| **Algus avatud, lõpp teada** | `../1700` | Kuni 1700 (periood, mis lõpeb 1700). Lühend: `/1700` |
-| **Algus teada, lõpp avatud** | `1700/..` | Alates 1700 (periood, mis algab 1700). Lühend: `1700/` |
+| **Algus avatud, lõpp teada** | `../1700` | kuni 1700 |
+| **Algus teada, lõpp avatud** | `1700/..` | alates 1700 |
+| **Algus teadmata, lõpp teada** | `/1700` | ... – 1700 |
+| **Algus teada, lõpp teadmata** | `1700/` | 1700 – ... |
 
-> `../YYYY` ja `/YYYY` on samaväärsed; `YYYY/..` ja `YYYY/` samuti.
+> `../YYYY` ja `/YYYY` **ei ole** samaväärsed, samuti `YYYY/..` ja `YYYY/`.
 > **Need on perioodid** (rollid, ametid, sündmused). Sünni, surma ja tehingute "enne"/"pärast" on ajahetk ja kirjutatakse hulgana, vt allpool ja [Kuupäevade sisestamine](User-documentation#enne--pärast-ja-kuni--alates).
 
 ---
@@ -46,9 +48,10 @@ Kvalifikaatoreid saab lisada üksikule kuupäevale või intervalli kummale otsal
 | Tähendus | EDTF | Selgitus |
 |----------|------|----------|
 | **Mõlemad otsad ligikaudsed** | `1700~/1800~` | Ligikaudu 1700 – ligikaudu 1800. |
-| **Algus ebakindel, lõpp ligikaudne** | `1700?/1800~` | Võib-olla 1700 kuni ligikaudu 1800. |
-| **Algus ligikaudne, lõpp teadmata** | `1700~/..` | Alates ligikaudselt 1700 (lõpp teadmata). |
-| **Algus teadmata, lõpp ebakindel** | `../1800?` | Kuni võib-olla 1800 (algus teadmata). |
+| **Algus ebakindel, lõpp ligikaudne** | `1700?/1800~` | Võib-olla 1700 – ligikaudu 1800. |
+| **Algus ligikaudne, lõpp avatud** | `1700~/..` | Alates ligikaudselt 1700. |
+| **Algus avatud, lõpp ebakindel** | `../1800?` | Kuni võib-olla 1800. |
+| **Märk aasta ees (Level 2)** | `~1700` | Sama mis `1700~`. |
 
 ---
 
@@ -68,12 +71,12 @@ Järgmised vormid **ei ole** ISO 8601-2 standard ja võivad puruneda teistes EDT
 
 | Mittestandard | Korrektne EDTF | Probleem |
 |--------------|----------------|----------|
-| `..1700` | `../1700` | `..YYYY` ilma kaldkriipsuta pole EDTF süntaks. |
-| `1700..` | `1700/..` | `YYYY..` ilma kaldkriipsuta pole EDTF süntaks. |
-| `..1700?/1800~` | `../1700?` | Kvalifikaator avatud otsa `..` kõrval ei ole standardne. |
+| `..1700` | `[..1700]` | `..YYYY` ilma nurksulgudeta pole EDTF süntaks. |
+| `1700..` | `[1700..]` | `YYYY..` ilma nurksulgudeta pole EDTF süntaks. |
+| `..1700/`, `/..1700` | otsene vaste puudub | `..YYYY` intervalli otspunktina pole standard. |
 | `1541-07-23/[1556,1557]` | (kaks eraldi välja) | Hulk intervalli otspunktina pole standard. |
 
-> **Märkus:** See parser toetab `..YYYY` käsitlusena "kuni YYYY" mugavuse pärast, kuid andmetes eelistada standardset `../YYYY` (periood) või `[..YYYY]` (enne).
+> **Märkus:** üksik `..YYYY` kuvatakse muutmata kujul. Kirjuta `[..YYYY]` (enne) või `../YYYY` (periood).
 
 ---
 
@@ -93,17 +96,22 @@ Järgmised vormid **ei ole** ISO 8601-2 standard ja võivad puruneda teistes EDT
 
 ## Näited renderdamisest
 
-| EDTF | Eestikeelne kuva |
-|------|-----------------|
-| `../1700` | kuni 1700 |
-| `1700/..` | alates 1700 |
-| `[..1700]` | enne 1700 |
-| `[1700..]` | pärast 1700 |
-| `1700~` | ligikaudu 1700 |
-| `1700?` | arvatavasti 1700 |
-| `1700%` | ligikaudu arvatavasti 1700 |
-| `1700~/1800~` | ligikaudu 1700 – ligikaudu 1800 |
-| `[1556,1557]` | 1556 või 1557 |
+| EDTF | Eestikeelne kuva | Ingliskeelne kuva |
+|------|------------------|-------------------|
+| `../1700` | kuni 1700 | until 1700 |
+| `1700/..` | alates 1700 | from 1700 |
+| `/1700` | ... – 1700 | ... – 1700 |
+| `1700/` | 1700 – ... | 1700 – ... |
+| `[..1700]` | enne 1700 | before 1700 |
+| `[1700..]` | pärast 1700 | after 1700 |
+| `1700~`, `~1700` | umbes 1700 | approximately 1700 |
+| `1700?` | arvatavasti 1700 | uncertain 1700 |
+| `1700%` | arvatavasti umbes 1700 | uncertain approximately 1700 |
+| `1700~/1800~` | umbes 1700 – umbes 1800 | approximately 1700 – approximately 1800 |
+| `[1556,1557]` | üks järgmistest: 1556, 1557 | one of: 1556, 1557 |
+| `170X` | 1700. aastad | 1700s |
+| `17XX` | 18. sajand | 18th century |
+| `1700-06-05` | 5. juuni 1700 | 5. June 1700 |
 
 ---
 

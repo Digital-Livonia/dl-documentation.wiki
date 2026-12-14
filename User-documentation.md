@@ -10,7 +10,9 @@ Näide: **29. mai 1383** esitatakse kujul **1383-05-29**
 
 Märk | Kirjeldus | Näide
 -- | -- | --
-/ | kuupäeva vahemik | 1234/1355 - 1234 kuni 1355
+/ | kuupäeva vahemik | 1234/1355 - 1234 – 1355
+| | tühi ots = teadmata | /1355 - ... – 1355
+| | |1234/ - 1234 – ...
 .. | avatud ots (kuni / alates) | ../1355 - kuni 1355
 | | |1234/.. - alates 1234
 [..X] [X..] | enne / pärast (ajahetk) | [..1355] - enne 1355
@@ -18,7 +20,7 @@ Märk | Kirjeldus | Näide
 ? | ebakindel (uncertain) | 1234?
 ~ | umbes (approximate) | 1234~
 % | ebakindel ja umbes | 1234%
-[ ] | mitu kuupäeva | [1234,1334] - 1234 või 1334
+[ ] | üks mitmest kuupäevast | [1234,1334] - üks järgmistest: 1234, 1334
 
 ## Enne / pärast ja kuni / alates
 
@@ -55,7 +57,7 @@ Kui rolli või ameti algus või lõpp on teada (nt "oli Vogt kuni 1322", "toomh�
 | toomhärra, tegutses kuni 1525 | `../1525` | kuni 1525 |
 | kantor, viimati mainitud 1472 | `../1472` | kuni 1472 |
 | sekretär alates 1477 | `1477/..` | alates 1477 |
-| varahoidja kuni 11. jaanuarini 1411 | `../1411-01-07` | kuni 07. jaanuar 1411 |
+| varahoidja kuni 11. jaanuarini 1411 | `../1411-01-11` | kuni 11. jaanuar 1411 |
 | üliõpilane 1403–1415 | `1403/1415` | 1403 – 1415 |
 
 Ära kirjuta rolli kuupäevaks `[..1525]`: see tähendaks üht ajahetke "enne 1525", mitte rolli perioodi.
@@ -68,6 +70,19 @@ Ostu, müügi või omandamise kuupäev on üks ajahetk, nagu sünd ja surm.
 |---|---|---|
 | omandatud enne 1543 | `[..1543]` | enne 1543 |
 | omandatud pärast 1511 | `[1511..]` | pärast 1511 |
+
+### Teadmata algus või lõpp
+
+Standard eristab **avatud** otsa (`..`: perioodil pole lõppu või seda ei märgita) ja **teadmata** otsa (tühi: ots on olemas, aga me ei tea seda).
+
+| Tähendus | Sisesta | Kuvatakse |
+|---|---|---|
+| algus teadmata | `/1551` | ... – 1551 |
+| lõpp teadmata | `1552/` | 1552 – ... |
+| algus avatud | `../1551` | kuni 1551 |
+| lõpp avatud | `1552/..` | alates 1552 |
+
+Ingliskeelses veebis on vahemikus samuti kriips: `1556/1572` kuvatakse "1556 – 1572".
 
 ### Kiire valik
 
