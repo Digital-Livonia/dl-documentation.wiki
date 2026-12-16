@@ -20,7 +20,19 @@ Märk | Kirjeldus | Näide
 ? | ebakindel (uncertain) | 1234?
 ~ | umbes (approximate) | 1234~
 % | ebakindel ja umbes | 1234%
-[ ] | üks mitmest kuupäevast | [1234,1334] - üks järgmistest: 1234, 1334
+[ ] | üks mitmest kuupäevast | [1234,1334] - 1234 või 1334
+| | vahemik, millest üks aasta kehtib | [1674..1677] - 1674–1677 vahel
+
+## Sündmuse võimalik aeg või kestus?
+
+Enne kuupäeva kirjutamist otsusta, kumb see on:
+
+| | Küsimus | Näide | Sisesta | Kuvatakse |
+|---|---|---|---|---|
+| **Ühe sündmuse võimalik aeg** | Sündmus toimus üks kord, aga me ei tea täpselt millal | köide valmis millalgi aastail 1674–1677 | `[1674..1677]` | 1674–1677 vahel |
+| **Tegevuse või seisundi kestus** | Miski kestis kogu selle aja | oli omanik 1674–1677 | `1674/1677` | 1674 – 1677 |
+
+Nurksulud tähendavad "üks nendest", kaldkriips "kogu vahemik".
 
 ## Enne / pärast ja kuni / alates
 
@@ -43,8 +55,8 @@ Sünnil ja surmal on üks ajahetk. Kui täpset kuupäeva ei tea, kirjuta **hulk*
 | surnud pärast 1262 | `[1262..]` | pärast 1262 |
 | surnud enne 13. märtsi 1473 | `[..1473-03-13]` | enne 13. märts 1473 |
 | surnud pärast juunit 1409 | `[1409-06..]` | pärast juuni 1409 |
-| surnud enne 1480, ebakindel | `[..1480?]` | enne arvatavasti 1480 |
-| surnud pärast u 1500, ebakindel | `[1500%..]` | pärast arvatavasti umbes 1500 |
+| surnud enne 1480, ebakindel | `[..1480?]` | võimalik, et enne 1480 |
+| surnud pärast u 1500, ebakindel | `[1500%..]` | võimalik, et pärast umbes 1500 |
 
 Ära kirjuta sünni/surma kohta `../1448` ega `1262/..`: need loetakse perioodiks ("kuni", "alates").
 

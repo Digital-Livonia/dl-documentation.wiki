@@ -104,11 +104,13 @@ Järgmised vormid **ei ole** ISO 8601-2 standard ja võivad puruneda teistes EDT
 | `1700/` | 1700 – ... | 1700 – ... |
 | `[..1700]` | enne 1700 | before 1700 |
 | `[1700..]` | pärast 1700 | after 1700 |
-| `1700~`, `~1700` | umbes 1700 | approximately 1700 |
-| `1700?` | arvatavasti 1700 | uncertain 1700 |
-| `1700%` | arvatavasti umbes 1700 | uncertain approximately 1700 |
-| `1700~/1800~` | umbes 1700 – umbes 1800 | approximately 1700 – approximately 1800 |
-| `[1556,1557]` | üks järgmistest: 1556, 1557 | one of: 1556, 1557 |
+| `1700~`, `~1700` | umbes 1700 | around 1700 |
+| `1700?` | võimalik, et 1700 | possibly 1700 |
+| `1700%` | võimalik, et umbes 1700 | possibly around 1700 |
+| `1700~/1800~` | umbes 1700 – umbes 1800 | around 1700 – around 1800 |
+| `[1556,1557]` | 1556 või 1557 | 1556 or 1557 |
+| `[1674..1677]` | 1674–1677 vahel | between 1674 and 1677 |
+| `[1300..1500,1720..1809]` | 1300–1500 või 1720–1809 vahel | between 1300 and 1500 or between 1720 and 1809 |
 | `170X` | 1700. aastad | 1700s |
 | `17XX` | 18. sajand | 18th century |
 | `1700-06-05` | 5. juuni 1700 | 5. June 1700 |
