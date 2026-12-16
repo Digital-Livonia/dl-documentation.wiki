@@ -34,6 +34,18 @@ Enne kuupäeva kirjutamist otsusta, kumb see on:
 
 Nurksulud tähendavad "üks nendest", kaldkriips "kogu vahemik".
 
+## Proveniendil on eraldi Algus ja Lõpp
+
+Raamatute proveniendi juures ei kirjutata vahemikku ühele väljale. Algus ja lõpp sisestatakse eraldi väljadele, kumbki EDTF-kujul. Kaldkriipsu ega `..` märki seal ei kasutata.
+
+| Allikas ütleb | Algus | Lõpp |
+|---|---|---|
+| omanik 1594–1619 | `1594` | `1619` |
+| omanik alates 1611 | `1611` | |
+| omanik mitte pärast 1522 | | `[..1522]` |
+| omanik mitte enne 1525 | `[1525..]` | |
+| omand lõppes mingil aastal 1674–1677 | | `[1674..1677]` |
+
 ## Enne / pärast ja kuni / alates
 
 Kui kuupäeva üks ots on teadmata, on sellel kaks eri tähendust. Kumba kasutada, sõltub sellest, **mille** kuupäev see on.
