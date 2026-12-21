@@ -76,7 +76,7 @@ Järgmised vormid **ei ole** ISO 8601-2 standard ja võivad puruneda teistes EDT
 | `..1700/`, `/..1700` | otsene vaste puudub | `..YYYY` intervalli otspunktina pole standard. |
 | `1541-07-23/[1556,1557]` | (kaks eraldi välja) | Hulk intervalli otspunktina pole standard. |
 
-> **Märkus:** üksik `..YYYY` kuvatakse muutmata kujul. Kirjuta `[..YYYY]` (enne) või `../YYYY` (periood).
+> **Märkus:** üksik `..YYYY` kuvatakse muutmata kujul. Kirjuta `[..YYYY]` ("või varem") või `../YYYY` (periood).
 
 ---
 
@@ -84,7 +84,7 @@ Järgmised vormid **ei ole** ISO 8601-2 standard ja võivad puruneda teistes EDT
 
 | Sümbol | Tähendus | Näide |
 |--------|----------|-------|
-| `..` | Avatud piir: `/` kõrval periood, `[ ]` sees enne/pärast | `../1700`, `1700/..`, `[..1700]` |
+| `..` | Avatud piir: `/` kõrval periood, `[ ]` sees "või varem" / "või hiljem" | `../1700`, `1700/..`, `[..1700]` |
 | `/` | Intervalli eraldaja | `1700/1800` |
 | `~` | Ligikaudne (approximate) | `1700~` |
 | `?` | Ebakindel (uncertain) | `1700?` |
@@ -102,11 +102,11 @@ Järgmised vormid **ei ole** ISO 8601-2 standard ja võivad puruneda teistes EDT
 | `1700/..` | alates 1700 | from 1700 |
 | `/1700` | ... – 1700 | ... – 1700 |
 | `1700/` | 1700 – ... | 1700 – ... |
-| `[..1700]` | enne 1700 | before 1700 |
-| `[1700..]` | pärast 1700 | after 1700 |
+| `[..1700]` | 1700 või varem | 1700 or earlier |
+| `[1700..]` | 1700 või hiljem | 1700 or later |
 | `1700~`, `~1700` | umbes 1700 | around 1700 |
-| `1700?` | võimalik, et 1700 | possibly 1700 |
-| `1700%` | võimalik, et umbes 1700 | possibly around 1700 |
+| `1700?` | 1700 (?) | 1700 (?) |
+| `1700%` | umbes 1700 (?) | around 1700 (?) |
 | `1700~/1800~` | umbes 1700 – umbes 1800 | around 1700 – around 1800 |
 | `[1556,1557]` | 1556 või 1557 | 1556 or 1557 |
 | `[1674..1677]` | 1674–1677 vahel | between 1674 and 1677 |

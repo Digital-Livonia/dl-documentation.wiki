@@ -15,11 +15,11 @@ Märk | Kirjeldus | Näide
 | | |1234/ - 1234 – ...
 .. | avatud ots (kuni / alates) | ../1355 - kuni 1355
 | | |1234/.. - alates 1234
-[..X] [X..] | enne / pärast (ajahetk) | [..1355] - enne 1355
-| | |[1234..] - pärast 1234
-? | ebakindel (uncertain) | 1234?
+[..X] [X..] | antud aasta või varem / hiljem (ajahetk) | [..1355] - 1355 või varem
+| | |[1234..] - 1234 või hiljem
+? | ebakindel (uncertain) | 1234? - 1234 (?)
 ~ | umbes (approximate) | 1234~
-% | ebakindel ja umbes | 1234%
+% | ebakindel ja umbes | 1234% - umbes 1234 (?)
 [ ] | üks mitmest kuupäevast | [1234,1334] - 1234 või 1334
 | | vahemik, millest üks aasta kehtib | [1674..1677] - 1674–1677 vahel
 
@@ -36,7 +36,7 @@ Nurksulud tähendavad "üks nendest", kaldkriips "kogu vahemik".
 
 ## Proveniendil on eraldi Algus ja Lõpp
 
-Raamatute proveniendi juures ei kirjutata vahemikku ühele väljale. Algus ja lõpp sisestatakse eraldi väljadele, kumbki EDTF-kujul. Kaldkriipsu ega `..` märki seal ei kasutata.
+Raamatute proveniendi juures ei kirjutata vahemikku ühele väljale. Algus ja lõpp sisestatakse eraldi väljadele, kumbki EDTF-kujul. Kaldkriipsu ega `..` märki seal ei kasutata. Kui allikas annab ainult ühe ajahetke (nt kinkimise või ostmise aasta), sisesta see väljale **Aeg** ning jäta Algus ja Lõpp tühjaks.
 
 | Allikas ütleb | Algus | Lõpp |
 |---|---|---|
@@ -52,8 +52,8 @@ Kui kuupäeva üks ots on teadmata, on sellel kaks eri tähendust. Kumba kasutad
 
 | | Tähendus | Kirjuta | Kuvatakse |
 |---|---|---|---|
-| **Enne** | üks ajahetk jääb antud aasta ette (või sellele) | `[..1448]` | enne 1448 |
-| **Pärast** | üks ajahetk jääb antud aasta taha (või sellele) | `[1262..]` | pärast 1262 |
+| **Enne** | üks ajahetk jääb antud aasta ette (või sellele) | `[..1448]` | 1448 või varem |
+| **Pärast** | üks ajahetk jääb antud aasta taha (või sellele) | `[1262..]` | 1262 või hiljem |
 | **Kuni** | periood, mis lõpeb antud ajal | `../1525` | kuni 1525 |
 | **Alates** | periood, mis algab antud ajal | `1478/..` | alates 1478 |
 
@@ -63,12 +63,12 @@ Sünnil ja surmal on üks ajahetk. Kui täpset kuupäeva ei tea, kirjuta **hulk*
 
 | Allikas ütleb | Sisesta | Kuvatakse |
 |---|---|---|
-| sündinud enne 1448 | `[..1448]` | enne 1448 |
-| surnud pärast 1262 | `[1262..]` | pärast 1262 |
-| surnud enne 13. märtsi 1473 | `[..1473-03-13]` | enne 13. märts 1473 |
-| surnud pärast juunit 1409 | `[1409-06..]` | pärast juuni 1409 |
-| surnud enne 1480, ebakindel | `[..1480?]` | võimalik, et enne 1480 |
-| surnud pärast u 1500, ebakindel | `[1500%..]` | võimalik, et pärast umbes 1500 |
+| sündinud enne 1448 | `[..1448]` | 1448 või varem |
+| surnud pärast 1262 | `[1262..]` | 1262 või hiljem |
+| surnud enne 13. märtsi 1473 | `[..1473-03-13]` | 13. märts 1473 või varem |
+| surnud pärast juunit 1409 | `[1409-06..]` | juuni 1409 või hiljem |
+| surnud enne 1480, ebakindel | `[..1480?]` | 1480 või varem (?) |
+| surnud pärast u 1500, ebakindel | `[1500%..]` | umbes 1500 või hiljem (?) |
 
 Ära kirjuta sünni/surma kohta `../1448` ega `1262/..`: need loetakse perioodiks ("kuni", "alates").
 
@@ -84,7 +84,7 @@ Kui rolli või ameti algus või lõpp on teada (nt "oli Vogt kuni 1322", "toomh�
 | varahoidja kuni 11. jaanuarini 1411 | `../1411-01-11` | kuni 11. jaanuar 1411 |
 | üliõpilane 1403–1415 | `1403/1415` | 1403 – 1415 |
 
-Ära kirjuta rolli kuupäevaks `[..1525]`: see tähendaks üht ajahetke "enne 1525", mitte rolli perioodi.
+Ära kirjuta rolli kuupäevaks `[..1525]`: see tähendaks üht ajahetke "1525 või varem", mitte rolli perioodi.
 
 ### Tehingud ja omand (kinnisvara, pärusraamat): alati enne / pärast
 
@@ -92,8 +92,8 @@ Ostu, müügi või omandamise kuupäev on üks ajahetk, nagu sünd ja surm.
 
 | Allikas ütleb | Sisesta | Kuvatakse |
 |---|---|---|
-| omandatud enne 1543 | `[..1543]` | enne 1543 |
-| omandatud pärast 1511 | `[1511..]` | pärast 1511 |
+| omandatud enne 1543 | `[..1543]` | 1543 või varem |
+| omandatud pärast 1511 | `[1511..]` | 1511 või hiljem |
 
 ### Teadmata algus või lõpp
 
